@@ -1,42 +1,45 @@
 <!DOCTYPE html>
 <html lang="tl">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>LUMIEL • Neon Oracle</title>
+<title>LUMIEL · Neon Oracle</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{background:#090418;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px;overflow-x:hidden}
-.bg{position:fixed;inset:-60%;background:repeating-conic-gradient(#ff00cc55 0 12deg,#00ffcc55 12deg 24deg,#7000ff66 24deg 36deg);animation:s 18s linear infinite;z-index:-2}
+.bg{position:fixed;inset:-50%;background:repeating-conic-gradient(#ff00cc55 0 12deg,#00ffcc55 12deg 24deg,#7000ff66 24deg 36deg);animation:spin 25s linear infinite;z-index:-2}
 .ov{position:fixed;inset:0;background:radial-gradient(circle,transparent 20%,#090418ee 85%);z-index:-1}
-@keyframes s{to{transform:rotate(360deg)}}
-h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:5px;font-size:26px;font-weight:900;filter:drop-shadow(0 0 10px #ff00cc88)}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:28px;font-weight:900;letter-spacing:3px}
 .sub{font-size:10px;color:#00ffcc;letter-spacing:1.5px;margin-bottom:14px;font-weight:700;text-align:center}
-.c{width:100%;max-width:410px;background:#130b2ed9;border:1.5px solid #ff00cc66;box-shadow:0 0 20px #7000ff44;border-radius:16px;padding:14px;margin-bottom:12px;backdrop-filter:blur(10px)}
+.c{width:100%;max-width:410px;background:#130b2ed9;border:1.5px solid #ff00cc66;box-shadow:0 0 20px #7000ff44;border-radius:16px;padding:14px;margin-bottom:12px}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#facc15}
-.b{padding:3px 10px;border-radius:20px;background:#00ffcc22;color:#00ffcc;border:1px solid #00ffcc;box-shadow:0 0 8px #00ffcc55;cursor:pointer}
+.b{padding:3px 10px;border-radius:20px;background:#00ffcc22;color:#00ffcc;border:1px solid #00ffcc;box-shadow:0 0 8px #00ffcc44;cursor:pointer}
 .b.x{background:#facc1522;color:#facc15;border-color:#facc15}
 .l{font-size:11px;color:#ff66d9;font-weight:800;margin:10px 0 6px;letter-spacing:1px}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .x{background:linear-gradient(145deg,#21134d,#12092b);border:1px solid #00ffcc44;border-radius:10px;padding:8px 4px;text-align:center}
-.x.h{border:1.5px solid #facc15;box-shadow:0 0 12px #facc1566;background:linear-gradient(145deg,#331c5c,#190c38)}
+.x.h{border:1.5px solid #facc15;box-shadow:0 0 12px #facc1566;background:linear-gradient(145deg,#331c5c,#1b0c38)}
 .t{font-size:9px;color:#a5b4fc;font-weight:700}
 .n{font-size:15px;font-weight:900;color:#fff;text-shadow:0 0 8px #00ffcc88;margin-top:2px}
 .x.h .n{color:#facc15;text-shadow:0 0 10px #facc15aa}
 .nt{font-size:10px;color:#c4b5fd;text-align:center;opacity:.8}
 </style>
+</head>
+<body>
 <div class="bg"></div><div class="ov"></div>
-<h1>👁️ LUMIEL</h1>
+<h1>🟠 LUMIEL</h1>
 <div class="sub">THE BRAIN MAGIC & PATTERN ILLUSION SHOW</div>
 <div class="c">
   <div class="top"><span>⚡ LIVE DRAW BOARD</span><span id="s" class="b" onclick="load()">SYNCING...</span></div>
   <div class="l">3D LOTTO (SWERTRES)</div><div class="g" id="g3"></div>
   <div class="l">2D LOTTO (EZ2)</div><div class="g" id="g2"></div>
-  <div class="l">STL (PARES • SWER2 • SWER3)</div><div class="g" id="gs"></div>
+  <div class="l">STL (PARES · SWER2 · SWER3)</div><div class="g" id="gs"></div>
 </div>
 <div class="c" style="border-color:#00ffcc66">
   <div style="font-size:11px;color:#00ffcc;font-weight:800;margin-bottom:4px">🧠 FREQUENCY ILLUSION SCANNER</div>
-  <div id="ai" style="font-size:12px;line-height:1.5;color:#f3e8ff"></div>
+  <div id="ai" style="font-size:12px;line-height:1.5;color:#e0e7ff"></div>
 </div>
 <div class="nt">For statistical curiosity, pattern education & entertainment only.</div>
 <script>
@@ -45,40 +48,52 @@ const FB={
   d2:[{t:"2PM",n:"18-10"},{t:"5PM",n:"23-12"},{t:"9PM",n:"06-07"}],
   st:[{t:"PARES",n:"12-34"},{t:"SWER2",n:"08-21"},{t:"SWER3",n:"4-1-8"}]
 };
+
 function draw(d,ok){
   const s=document.getElementById("s");
   s.textContent=ok?"● LIVE SYNC":"● CACHED ↻";
   s.className=ok?"b":"b x";
-  const r=(i,a)=>document.getElementById(i).innerHTML=a.map((v,k)=>`<div class="x ${k===2?'h':''}"><div class="t">${v.t}</div><div class="n">${v.n}</div></div>`).join("");
+  const r=(i,a)=>document.getElementById(i).innerHTML=a.map((v,k)=>`<div class="x ${k==2?'h':''}"><div class="t">${v.t}</div><div class="n">${v.n}</div></div>`).join("");
   r("g3",d.d3);r("g2",d.d2);r("gs",d.st);
-  const f={};[...d.d3,...d.st].map(v=>v.n).join("").replace(/\D/g,"").split("").forEach(c=>f[c]=(f[c]||0)+1);
+  const f={};[...d.d3,...d.st].map(x=>x.n).join("").replace(/\D/g,"").split("").forEach(c=>f[c]=(f[c]||0)+1);
   let md="",mc=0;for(const k in f)if(f[k]>mc){mc=f[k];md=k}
-  document.getElementById("ai").textContent=mc>1?`Pattern Alert: Ang numerong "${md}" ay lumitaw nang ${mc} beses sa 3D & STL cycle ngayon (Frequency Illusion).`:"Walang paulit-ulit na digit sa kasalukuyang cycle.";
+  document.getElementById("ai").textContent=`Pattern Alert: Ang numerong "${md}" ay lumitaw nang ${mc} beses sa 3D & STL cycle ngayon (Frequency Illusion).`;
 }
+
 async function load(){
+  document.getElementById("s").textContent="SYNCING...";
   try{
-    const q=await fetch("https://github.io"+Date.now());
-    const j=await q.json(),l=Array.isArray(j)?j:(j.results||j.data||j.draws||[]);
-    const str=x=>JSON.stringify(x).toUpperCase();
-    const f=(g,t)=>l.find(x=>str(x).includes(g)&&(!t||str(x).includes(t)));
-    const m=x=>{
-      if(!x)return"--";
-      const v=x.combinations||x.result||x.numbers||x.winning_numbers||x.combination;
-      return Array.isArray(v)?v.join("-"):(v?String(v).replace(/,/g,"-"):"--");
-    };
-    const s2=f("3D","2PM"),s5=f("3D","5PM"),s9=f("3D","9PM");
-    const e2=f("2D","2PM"),e5=f("2D","5PM"),e9=f("2D","9PM");
-    const sp=f("PARES",""),s2l=f("SWER2",""),s3l=f("SWER3","");
-    if(s2||s5||s9){
-      draw({
-        d3:[{t:"2PM",n:m(s2)},{t:"5PM",n:m(s5)},{t:"9PM",n:m(s9)}],
-        d2:[{t:"2PM",n:m(e2)},{t:"5PM",n:m(e5)},{t:"9PM",n:m(e9)}],
-        st:[{t:"PARES",n:m(sp)},{t:"SWER2",n:m(s2l)},{t:"SWER3",n:m(s3l)}]
-      },1);return;
+    // Kukuha sa auto-updated JSON (GitHub Action) o direktang third-party API
+    let res = await fetch("./results.json?t=" + Date.now()).catch(() => null);
+    if (!res || !res.ok) {
+      res = await fetch("https://pcsolotto.org");
     }
-  }catch{}
-  draw(FB,0);
+    const j = await res.json();
+    const a = Array.isArray(j) ? j : (j.results || j.data || j.draws || []);
+    const str = x => JSON.stringify(x).toUpperCase();
+    const f = (g,t) => a.find(x => str(x).includes(g) && (!t || str(x).includes(t)));
+    const n = (x, def) => {
+      if(!x) return def;
+      const v = x.combinations || x.result || x.numbers || x.winning_numbers || x.combination;
+      return Array.isArray(v) ? v.join("-") : String(v).replace(/,/g,"-");
+    };
+
+    const s2 = n(f("3D","2PM"), FB.d3[0].n), s5 = n(f("3D","5PM"), FB.d3[1].n), s9 = n(f("3D","9PM"), FB.d3[2].n);
+    const e2 = n(f("2D","2PM"), FB.d2[0].n), e5 = n(f("2D","5PM"), FB.d2[1].n), e9 = n(f("2D","9PM"), FB.d2[2].n);
+    const sp = n(f("PARES",""), FB.st[0].n), s2l = n(f("SWER2",""), FB.st[1].n), s3l = n(f("SWER3",""), FB.st[2].n);
+
+    draw({
+      d3:[{t:"2PM",n:s2},{t:"5PM",n:s5},{t:"9PM",n:s9}],
+      d2:[{t:"2PM",n:e2},{t:"5PM",n:e5},{t:"9PM",n:e9}],
+      st:[{t:"PARES",n:sp},{t:"SWER2",n:s2l},{t:"SWER3",n:s3l}]
+    }, a.length > 0);
+  }catch(e){
+    draw(FB, false);
+  }
 }
-load();setInterval(load,3e5);
+
+load();
+setInterval(load, 300000); // Auto-refresh tuwing 5 minuto
 </script>
+</body>
 </html>
