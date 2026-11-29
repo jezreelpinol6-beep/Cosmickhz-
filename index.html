@@ -14,7 +14,7 @@ h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-
 .c{width:100%;max-width:410px;background:#130b2ed9;border:1.5px solid #ff00cc66;box-shadow:0 0 20px #7000ff44;border-radius:16px;padding:14px;margin-bottom:12px;backdrop-filter:blur(10px)}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#facc15}
 .b{padding:3px 10px;border-radius:20px;background:#00ffcc22;color:#00ffcc;border:1px solid #00ffcc;box-shadow:0 0 8px #00ffcc55}
-.b.x{background:#facc1522;color:#facc15;border-color:#facc15;box-shadow:0 0 8px #facc1555}
+.b.x{background:#facc1522;color:#facc15;border-color:#facc15}
 .l{font-size:11px;color:#ff66d9;font-weight:800;margin:10px 0 6px;letter-spacing:1px}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .x{background:linear-gradient(145deg,#21134d,#12092b);border:1px solid #00ffcc44;border-radius:10px;padding:8px 4px;text-align:center}
@@ -40,8 +40,8 @@ h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-
 <div class="nt">For statistical curiosity, pattern education & entertainment only.</div>
 <script>
 const FB={
-  d3:[{t:"2PM",n:"9-4-2"},{t:"5PM",n:"5-5-9"},{t:"9PM",n:"9-7-6"}],
-  d2:[{t:"2PM",n:"01-14"},{t:"5PM",n:"14-19"},{t:"9PM",n:"26-22"}],
+  d3:[{t:"2PM",n:"3-6-2"},{t:"5PM",n:"6-0-5"},{t:"9PM",n:"4-7-8"}],
+  d2:[{t:"2PM",n:"18-10"},{t:"5PM",n:"23-12"},{t:"9PM",n:"06-07"}],
   st:[{t:"PARES",n:"12-34"},{t:"SWER2",n:"08-21"},{t:"SWER3",n:"4-1-8"}]
 };
 function draw(d,ok){
@@ -51,30 +51,26 @@ function draw(d,ok){
   const r=(i,a)=>document.getElementById(i).innerHTML=a.map((v,k)=>`<div class="x ${k===2?'h':''}"><div class="t">${v.t}</div><div class="n">${v.n}</div></div>`).join("");
   r("g3",d.d3);r("g2",d.d2);r("gs",d.st);
   const f={};[...d.d3,...d.st].map(v=>v.n).join("").replace(/\D/g,"").split("").forEach(c=>f[c]=(f[c]||0)+1);
-  const p=Object.entries(f).sort((a,b)=>b-a);
-  document.getElementById("ai").textContent=p?`Pattern Alert: Ang numerong "${p}" ay lumitaw nang ${p} beses sa 3D & STL cycle ngayon (Frequency Illusion).`:"Walang paulit-ulit na digit.";
+  let maxD="",maxC=0;for(const k in f)if(f[k]>maxC){maxC=f[k];maxD=k}
+  document.getElementById("ai").textContent=maxC>1?`Pattern Alert: Ang numerong "${maxD}" ay lumitaw nang ${maxC} beses sa 3D & STL cycle ngayon (Frequency Illusion).`:"Walang paulit-ulit na digit sa kasalukuyang cycle.";
 }
 async function load(){
-  for(const u of["data.json?t="+Date.now(),"https://vercel.app","https://github.io"]){
-    try{
-      const q=await fetch(u,{cache:"no-store"});
-      if(!q.ok)continue;
-      const j=await q.json(),l=Array.isArray(j)?j:(j.items||j.data||j.results||[]),
-      f=(g,t)=>l.find(x=>new RegExp(g,"i").test(x.game||x.name||"")&&(!t||new RegExp(t,"i").test(x.time||x.draw||x.game||""))),
-      m=x=>{const v=x&&(x.num||x.combination||x.numbers||x.result);return v?(Array.isArray(v)?v.join("-"):String(v).replace(/,/g,"-")):"--"},
-      s2=f("3D|Swertres","2PM|2:00"),s5=f("3D|Swertres","5PM|5:00"),s9=f("3D|Swertres","9PM|9:00"),
-      e2=f("2D|EZ2","2PM|2:00"),e5=f("2D|EZ2","5PM|5:00"),e9=f("2D|EZ2","9PM|9:00"),
-      sp=f("STL.*Pares|Pares",""),s2l=f("STL.*Swer2|Swer2",""),s3l=f("STL.*Swer3|Swer3","");
-      if(s2||s5||s9||sp){
-        draw({
-          d3:[{t:"2PM",n:m(s2)},{t:"5PM",n:m(s5)},{t:"9PM",n:m(s9)}],
-          d2:[{t:"2PM",n:m(e2)},{t:"5PM",n:m(e5)},{t:"9PM",n:m(e9)}],
-          st:[{t:"PARES",n:m(sp)},{t:"SWER2",n:m(s2l)},{t:"SWER3",n:m(s3l)}]
-        },1);
-        return;
-      }
-    }catch{}
-  }
+  try{
+    const r=await fetch("https://rss2json.com");
+    const j=await r.json();
+    const txt=(j.items||[]).map(i=>i.title+" "+i.description).join(" ");
+    const g=re=>(txt.match(re)||[])||"--";
+    const s2=g(/3D[^0-9]*2\s*PM[^0-9]*(\d-\d-\d)/i),s5=g(/3D[^0-9]*5\s*PM[^0-9]*(\d-\d-\d)/i),s9=g(/3D[^0-9]*9\s*PM[^0-9]*(\d-\d-\d)/i);
+    const e2=g(/2D[^0-9]*2\s*PM[^0-9]*(\d{2}-\d{2})/i),e5=g(/2D[^0-9]*5\s*PM[^0-9]*(\d{2}-\d{2})/i),e9=g(/2D[^0-9]*9\s*PM[^0-9]*(\d{2}-\d{2})/i);
+    const sp=g(/Pares[^0-9]*(\d{2}-\d{2})/i),s2l=g(/Swer2[^0-9]*(\d{2}-\d{2})/i),s3l=g(/Swer3[^0-9]*(\d-\d-\d)/i);
+    if(s2!=="--"||s5!=="--"||s9!=="--"){
+      draw({
+        d3:[{t:"2PM",n:s2},{t:"5PM",n:s5},{t:"9PM",n:s9}],
+        d2:[{t:"2PM",n:e2},{t:"5PM",n:e5},{t:"9PM",n:e9}],
+        st:[{t:"PARES",n:sp},{t:"SWER2",n:s2l},{t:"SWER3",n:s3l}]
+      },1);return;
+    }
+  }catch{}
   draw(FB,0);
 }
 load();setInterval(load,3e5);
