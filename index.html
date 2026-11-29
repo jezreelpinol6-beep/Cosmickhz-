@@ -16,7 +16,6 @@
       position: relative;
     }
 
-    /* Subtle Optical Illusion Spiral Background (12% Opacity for Comfort & Fixation) */
     .illusion-bg {
       position: fixed;
       top: 50%;
@@ -38,7 +37,6 @@
       transition: opacity 0.6s ease, filter 0.6s ease;
     }
 
-    /* Pattern Interrupt Pulse when Lumiel reveals an answer */
     .illusion-bg.pulse {
       opacity: 0.35;
       filter: brightness(1.6);
@@ -178,7 +176,6 @@
 
     .draw-slot.highlight-9pm .draw-number { color: #ffd700; }
 
-    /* Chat & Curiosity Hooks */
     .chat-box {
       height: 240px;
       overflow-y: auto;
@@ -279,7 +276,6 @@
 </head>
 <body>
 
-  <!-- Optical Illusion Visual Anchor -->
   <div class="illusion-bg" id="illusionBg"></div>
 
   <div class="container">
@@ -297,7 +293,6 @@
       <p>COSMICKHZ • PATTERN MYSTERY &amp; PERCEPTION ORACLE</p>
     </div>
 
-    <!-- Automated Live PCSO Draw Board -->
     <div class="card">
       <div class="card-header">
         <span>📡 Automated Draw Board</span>
@@ -337,7 +332,6 @@
       </div>
     </div>
 
-    <!-- Questioning / Mystery / Comparison Oracle Chat -->
     <div class="card">
       <div class="card-header">
         <span>✨ Kausapin si Lumiel</span>
@@ -346,7 +340,6 @@
 
       <div class="chat-box" id="chatBox"></div>
 
-      <!-- Questioning & Comparison Chips -->
       <div class="quick-prompts">
         <button type="button" class="chip" onclick="askLumiel('Compare 2PM vs 9PM pattern sa 3D')">⚖️ 2PM vs 9PM Comparison</button>
         <button type="button" class="chip" onclick="askLumiel('Anong mystery digit ang madalas lumabas?')">🔍 Hidden Digit Mystery</button>
@@ -365,10 +358,21 @@
   </div>
 
   <script>
-    // --- 1. STATE & LIVE DATA STORAGE ---
     var voiceOn = true;
     var hypnoAudioOn = false;
     var audioCtx = null;
+    var droneOsc1 = null;
+    var droneOsc2 = null;
+    var droneGain = null;
+
+    var liveData = {
+      d3: { "2pm": "9 - 4 - 2", "5pm": "5 - 5 - 9", "9pm": "9 - 7 - 6", date: "Latest" },
+      d2: { "2pm": "01 - 14", "5pm": "14 - 19", "9pm": "26 - 22", date: "Latest" }
+    };
+
+    async function loadAutomatedResults() {
+      var statusEl = document.getElementById('syncStatus');
+      try {
 <!DOCTYPE html>
 <html lang="tl">
 <head>
@@ -387,7 +391,6 @@
       position: relative;
     }
 
-    /* Subtle Optical Illusion Spiral Background (12% Opacity for Comfort & Fixation) */
     .illusion-bg {
       position: fixed;
       top: 50%;
@@ -409,7 +412,6 @@
       transition: opacity 0.6s ease, filter 0.6s ease;
     }
 
-    /* Pattern Interrupt Pulse when Lumiel reveals an answer */
     .illusion-bg.pulse {
       opacity: 0.35;
       filter: brightness(1.6);
@@ -549,7 +551,6 @@
 
     .draw-slot.highlight-9pm .draw-number { color: #ffd700; }
 
-    /* Chat & Curiosity Hooks */
     .chat-box {
       height: 240px;
       overflow-y: auto;
@@ -650,7 +651,6 @@
 </head>
 <body>
 
-  <!-- Optical Illusion Visual Anchor -->
   <div class="illusion-bg" id="illusionBg"></div>
 
   <div class="container">
@@ -668,7 +668,6 @@
       <p>COSMICKHZ • PATTERN MYSTERY &amp; PERCEPTION ORACLE</p>
     </div>
 
-    <!-- Automated Live PCSO Draw Board -->
     <div class="card">
       <div class="card-header">
         <span>📡 Automated Draw Board</span>
@@ -708,7 +707,6 @@
       </div>
     </div>
 
-    <!-- Questioning / Mystery / Comparison Oracle Chat -->
     <div class="card">
       <div class="card-header">
         <span>✨ Kausapin si Lumiel</span>
@@ -717,7 +715,6 @@
 
       <div class="chat-box" id="chatBox"></div>
 
-      <!-- Questioning & Comparison Chips -->
       <div class="quick-prompts">
         <button type="button" class="chip" onclick="askLumiel('Compare 2PM vs 9PM pattern sa 3D')">⚖️ 2PM vs 9PM Comparison</button>
         <button type="button" class="chip" onclick="askLumiel('Anong mystery digit ang madalas lumabas?')">🔍 Hidden Digit Mystery</button>
@@ -736,7 +733,18 @@
   </div>
 
   <script>
-    // --- 1. STATE & LIVE DATA STORAGE ---
     var voiceOn = true;
     var hypnoAudioOn = false;
     var audioCtx = null;
+    var droneOsc1 = null;
+    var droneOsc2 = null;
+    var droneGain = null;
+
+    var liveData = {
+      d3: { "2pm": "9 - 4 - 2", "5pm": "5 - 5 - 9", "9pm": "9 - 7 - 6", date: "Latest" },
+      d2: { "2pm": "01 - 14", "5pm": "14 - 19", "9pm": "26 - 22", date: "Latest" }
+    };
+
+    async function loadAutomatedResults() {
+      var statusEl = document.getElementById('syncStatus');
+      try {
