@@ -1,0 +1,57 @@
+name: Auto Scrape Lotto Results
+
+on:
+  schedule:
+    # Tatakbo nang kusa tuwing 2:35 PM, 5:35 PM, at 9:35 PM (PH Time)
+    - cron: '35 6,9,13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch Live Results & Build JSON
+        run: |
+          pip install requests beautifulsoup4
+          python -c '
+          import requests, re, json
+          from datetime import datetime, timezone, timedelta
+
+          tz = timezone(timedelta(hours=8))
+          now = datetime.now(tz).strftime("%Y-%m-%d %I:%M %p")
+
+          headers = {"User-Agent": "Mozilla/5.0"}
+          data = {"updated": now, "3d": {}, "2d": {}, "stl": {}}
+
+          try:
+              # Kukuha ng latest 3D & 2D results mula sa public PCSO mirror
+              r = requests.get("https://pcso.gov.ph", headers=headers, timeout=15)
+              text = r.text
+              d3 = re.findall(r"3D Lotto.*?>(\d-\d-\d)<", text, re.S)
+              d2 = re.findall(r"2D Lotto.*?>(\d{2}-\d{2})<", text, re.S)
+              if len(d3) >= 3: data["3d"] = {"9PM": d3[0], "5PM": d3[1], "2PM": d3[2]}
+              if len(d2) >= 3: data["2d"] = {"9PM": d2[0], "5PM": d2[1], "2PM": d2[2]}
+          except Exception as e:
+              print("Scrape warning:", e)
+
+          with open("results.json", "w") as f:
+              json.dump(data, f, indent=2)
+          '
+
+      - name: Commit and Push JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results.json
+          git commit -m "Auto-update lotto results" || exit 0
+          git push
