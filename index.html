@@ -42,59 +42,92 @@ h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-
   <div id="ai" style="font-size:12px;line-height:1.5;color:#e0e7ff"></div>
 </div>
 <div class="nt" id="ts">For statistical curiosity, pattern education & entertainment only.</div>
+
 <script>
-const FB={
-  d3:[{t:"2PM",n:"3-6-2"},{t:"5PM",n:"6-0-5"},{t:"9PM",n:"4-7-8"}],
-  d2:[{t:"2PM",n:"18-10"},{t:"5PM",n:"23-12"},{t:"9PM",n:"06-07"}],
-  st:[{t:"PARES",n:"12-34"},{t:"SWER2",n:"08-21"},{t:"SWER3",n:"4-1-8"}]
+const FB = {
+  d3: [{t:"2PM",n:"3-6-2"}, {t:"5PM",n:"6-0-5"}, {t:"9PM",n:"4-7-8"}],
+  d2: [{t:"2PM",n:"18-10"}, {t:"5PM",n:"23-12"}, {t:"9PM",n:"06-07"}],
+  st: [{t:"PARES",n:"12-34"}, {t:"SWER2",n:"08-21"}, {t:"SWER3",n:"4-1-8"}]
 };
 
-function draw(d,ok,updated){
-  const s=document.getElementById("s");
-  s.textContent=ok?"● LIVE":"● CACHED ↻";
-  s.className=ok?"b":"b x";
-  if(updated) document.getElementById("ts").textContent=`Last Sync: ${updated} · For statistical curiosity & entertainment only.`;
-  const r=(i,a)=>document.getElementById(i).innerHTML=a.map((v,k)=>`<div class="x ${k==2?'h':''}"><div class="t">${v.t}</div><div class="n">${v.n}</div></div>`).join("");
-  r("g3",d.d3);r("g2",d.d2);r("gs",d.st);
-  const f={};[...d.d3,...d.st].map(x=>x.n).join("").replace(/\D/g,"").split("").forEach(c=>f[c]=(f[c]||0)+1);
-  let md="1",mc=0;for(const k in f)if(f[k]>mc){mc=f[k];md=k}
-  document.getElementById("ai").textContent=`Pattern Alert: Ang numerong "${md}" ay lumitaw nang ${mc} beses sa 3D & STL cycle ngayon (Frequency Illusion).`;
+function draw(d, ok) {
+  const s = document.getElementById("s");
+  s.textContent = ok ? "● LIVE" : "● CACHED ↻";
+  s.className = ok ? "b" : "b x";
+  const r = (i, a) => document.getElementById(i).innerHTML = a.map((v, k) =>
+    `<div class="x ${k == 2 ? 'h' : ''}"><div class="t">${v.t}</div><div class="n">${v.n}</div></div>`
+  ).join("");
+  r("g3", d.d3); r("g2", d.d2); r("gs", d.st);
+
+  const f = {};
+  [...d.d3, ...d.st].map(x => x.n).join("").replace(/\D/g, "").split("").forEach(c => f[c] = (f[c] || 0) + 1);
+  let md = "1", mc = 0;
+  for (const k in f) if (f[k] > mc) { mc = f[k]; md = k; }
+  document.getElementById("ai").textContent =
+    `Pattern Alert: Ang numerong "${md}" ay lumitaw nang ${mc} beses sa 3D & STL cycle ngayon (Frequency Illusion).`;
 }
 
-async function load(){
-  document.getElementById("s").textContent="SYNCING...";
-  try{
-    const res = await fetch("./results.json?t=" + Date.now(), {cache: "no-store"});
-    if(!res.ok) throw new Error("Missing JSON");
-    const j = await res.json();
-    const has3d = j["3d"] && j["3d"]["2PM"];
-    const has2d = j["2d"] && j["2d"]["2PM"];
-    if(!has3d && !has2d) throw new Error("Empty data");
+async function fetchViaProxy(targetUrl) {
+  const proxies = [
+    `https://allorigins.win{encodeURIComponent(targetUrl)}`,
+    `https://corsproxy.io{encodeURIComponent(targetUrl)}`
+  ];
+  for (const p of proxies) {
+    try {
+      const res = await fetch(p);
+      if (!res.ok) continue;
+      if (p.includes("allorigins")) {
+        const j = await res.json();
+        if (j.contents) return j.contents;
+      } else {
+        return await res.text();
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function load() {
+  document.getElementById("s").textContent = "SYNCING...";
+  try {
+    const html = await fetchViaProxy("https://lottopcso.com");
+    if (!html) throw new Error("Proxy failed");
+
+    const clean = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const d3 = [...clean.matchAll(/Swertres.*?(\d-\d-\d)/gi)].map(m => m);
+    const d2 = [...clean.matchAll(/EZ2.*?(\d{2}-\d{2})/gi)].map(m => m);
+    const sp = clean.match(/Pares.*?(\d{2}-\d{2})/i);
+    const s2 = clean.match(/Swer2.*?(\d{2}-\d{2})/i);
+    const s3 = clean.match(/Swer3.*?(\d-\d-\d)/i);
+
+    if (d3.length === 0 && d2.length === 0) throw new Error("No match");
 
     draw({
-      d3:[
-        {t:"2PM", n: j["3d"]["2PM"] || FB.d3[0].n},
-        {t:"5PM", n: j["3d"]["5PM"] || FB.d3[1].n},
-        {t:"9PM", n: j["3d"]["9PM"] || FB.d3[2].n}
+      d3: [
+        {t:"2PM", n: d3 || FB.d3.n},
+        {t:"5PM", n: d3 || FB.d3.n},
+        {t:"9PM", n: d3 || FB.d3.n}
       ],
-      d2:[
-        {t:"2PM", n: j["2d"]["2PM"] || FB.d2[0].n},
-        {t:"5PM", n: j["2d"]["5PM"] || FB.d2[1].n},
-        {t:"9PM", n: j["2d"]["9PM"] || FB.d2[2].n}
+      d2: [
+        {t:"2PM", n: d2 || FB.d2.n},
+        {t:"5PM", n: d2 || FB.d2.n},
+        {t:"9PM", n: d2 || FB.d2.n}
       ],
-      st:[
-        {t:"PARES", n: (j.stl && j.stl.PARES) || FB.st[0].n},
-        {t:"SWER2", n: (j.stl && j.stl.SWER2) || FB.st[1].n},
-        {t:"SWER3", n: (j.stl && j.stl.SWER3) || FB.st[2].n}
+      st: [
+        {t:"PARES", n: sp ? sp : FB.st.n},
+        {t:"SWER2", n: s2 ? s2 : FB.st.n},
+        {t:"SWER3", n: s3 ? s3 : FB.st.n}
       ]
-    }, true, j.updated);
-  }catch(e){
+    }, true);
+    document.getElementById("ts").textContent =
+      `Live Auto-Sync · ${new Date().toLocaleTimeString('en-PH')} · Entertainment only.`;
+  } catch (e) {
     draw(FB, false);
   }
 }
 
 load();
-setInterval(load, 180000);
+setInterval(load, 300000);
 </script>
 </body>
 </html>
