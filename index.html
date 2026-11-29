@@ -1,196 +1,742 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LUMIEL — Wisdom's Fallen Angel</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-body{
-  background:radial-gradient(circle at 50% 0%, #1a1a45 0%, #0a0a1f 60%, #050512 100%);
-  min-height:100vh;padding:18px 14px 90px;color:#e6e6fa;overflow-x:hidden;
-}
-.container{max-width:640px;margin:0 auto;position:relative;z-index:10;}
-.top-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:14px;gap:6px;}
-.pill-group{display:flex;gap:6px;flex-wrap:wrap;}
-.pill-btn{
-  background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);color:#ffd700;
-  padding:8px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;
-}
-.pill-btn.active{background:#ffd700;color:#0a0a1f;}
-.header{text-align:center;margin-bottom:14px;}
-.angel-sigil{
-  width:62px;height:62px;margin:0 auto 6px;border-radius:50%;border:2px solid rgba(255,215,0,0.7);
-  display:flex;align-items:center;justify-content:center;font-size:28px;
-}
-.header h1{font-size:22px;letter-spacing:3px;color:#ffd700;}
-.header p{font-size:11px;color:#a9a9d4;letter-spacing:1px;margin-top:2px;}
-.card{
-  background:rgba(18, 18, 48, 0.9);border:1px solid rgba(255,215,0,0.28);
-  border-radius:16px;padding:14px;margin-bottom:14px;
-}
-.card-header{
-  display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;
-  font-size:12px;font-weight:700;color:#ffd700;text-transform:uppercase;
-}
-.sub-label{font-size:11px;color:#87cefa;font-weight:700;margin:8px 0 6px;}
-.draw-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;margin-bottom:8px;}
-.draw-slot{
-  background:rgba(10,10,31,0.95);border:1px solid rgba(255,255,255,0.12);
-  border-radius:10px;padding:9px 6px;text-align:center;
-}
-.draw-slot.highlight-9pm{border-color:#ffd700;}
-.draw-time{font-size:10px;color:#a9a9d4;margin-bottom:4px;}
-.draw-number{font-size:16px;font-weight:800;color:#fff;}
-.draw-slot.highlight-9pm .draw-number{color:#ffd700;}
-.chat-box{height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px;margin-bottom:10px;}
-.msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.45;}
-.msg.bot{align-self:flex-start;background:rgba(255,215,0,0.14);border:1px solid rgba(255,215,0,0.3);color:#f5f5ff;}
-.msg.user{align-self:flex-end;background:rgba(135,206,250,0.22);border:1px solid rgba(135,206,250,0.4);color:#fff;}
-.speak-mini{
-  display:inline-block;margin-top:6px;background:rgba(255,215,0,0.18);
-  border:1px solid rgba(255,215,0,0.45);color:#ffd700;font-size:11px;
-  padding:4px 9px;border-radius:10px;cursor:pointer;
-}
-.quick-prompts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
-.chip{
-  background:rgba(255,255,255,0.08);border:1px solid rgba(255,215,0,0.35);
-  color:#f0f0ff;padding:8px 12px;border-radius:16px;font-size:12px;cursor:pointer;
-}
-.input-row{display:flex;gap:8px;}
-.input-row input{
-  flex:1;background:#070718;border:1px solid rgba(255,215,0,0.45);
-  border-radius:12px;padding:12px 14px;color:#fff;font-size:14px;outline:none;
-}
-.ask-btn{
-  background:linear-gradient(135deg, #ffd700, #ffb700);color:#0a0a1f;
-  border:none;border-radius:12px;padding:0 18px;font-size:14px;font-weight:800;
-  cursor:pointer;min-width:74px;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIEL — Cosmickhz Pattern & Perception Oracle</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    
+    body {
+      background: #070712;
+      color: #e6e6fa;
+      min-height: 100vh;
+      padding: 18px 14px 36px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Optical Illusion Spiral Background (12% Opacity for Comfort & Fixation) */
+    .illusion-bg {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 150vmax;
+      height: 150vmax;
+      transform: translate(-50%, -50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(138, 43, 226, 0.12) 0deg 10deg,
+        rgba(10, 10, 25, 0.05) 10deg 20deg,
+        rgba(255, 215, 0, 0.08) 20deg 30deg,
+        rgba(10, 10, 25, 0.05) 30deg 40deg
+      );
+      border-radius: 50%;
+      animation: slowHypnoSpin 45s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.6s ease, filter 0.6s ease;
+    }
+
+    /* Pattern Interrupt Pulse when Lumiel reveals an answer */
+    .illusion-bg.pulse {
+      opacity: 0.35;
+      filter: brightness(1.6);
+    }
+
+    @keyframes slowHypnoSpin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 6px;
+    }
+
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .pill-btn {
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      color: #ffd700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, #ffd700, #ffb700);
+      color: #0a0a1f;
+    }
+
+    .header { text-align: center; margin-bottom: 16px; }
+
+    .angel-sigil {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 215, 0, 0.75);
+      background: radial-gradient(circle, rgba(255,215,0,0.2), rgba(18,18,48,0.8));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.3);
+    }
+
+    .header h1 {
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+
+    .header p {
+      font-size: 11px;
+      color: #a9a9d4;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: rgba(16, 16, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .sub-label {
+      font-size: 11px;
+      color: #87cefa;
+      margin: 8px 0 6px;
+      font-weight: 600;
+    }
+
+    .draw-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .draw-slot {
+      background: rgba(10, 10, 30, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .draw-slot.highlight-9pm {
+      border-color: rgba(255, 215, 0, 0.7);
+      background: rgba(255, 215, 0, 0.06);
+    }
+
+    .draw-time {
+      font-size: 10px;
+      color: #a9a9d4;
+      margin-bottom: 4px;
+    }
+
+    .draw-number {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .draw-slot.highlight-9pm .draw-number { color: #ffd700; }
+
+    /* Chat & Curiosity Hooks */
+    .chat-box {
+      height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 6px;
+      margin-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #f5f5ff;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(135, 206, 250, 0.2);
+      border: 1px solid rgba(135, 206, 250, 0.4);
+      color: #ffffff;
+    }
+
+    .speak-mini {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(255, 215, 0, 0.18);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: #ffd700;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .quick-prompts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: #f0f0ff;
+      padding: 6px 11px;
+      border-radius: 16px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chip:hover { background: rgba(255, 215, 0, 0.22); }
+
+    .input-row { display: flex; gap: 8px; }
+
+    .input-row input {
+      flex: 1;
+      background: #070718;
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .ask-btn {
+      background: linear-gradient(135deg, #ffd700, #ffb700);
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0a0a1f;
+      cursor: pointer;
+      min-width: 74px;
+    }
+
+    .disclaimer-bar {
+      text-align: center;
+      font-size: 10.5px;
+      color: #8888b0;
+      margin-top: 8px;
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="top-bar">
-    <div class="pill-group">
-      <button type="button" class="pill-btn active" id="voiceBtn">🔊 Voice: ON</button>
+  <!-- Optical Illusion Visual Anchor -->
+  <div class="illusion-bg" id="illusionBg"></div>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="pill-group">
+        <button type="button" class="pill-btn active" id="voiceBtn">🔊 Voice: ON</button>
+        <button type="button" class="pill-btn" id="hypnoAudioBtn">🌀 Focus Audio: OFF</button>
+      </div>
+      <span id="phClock" style="font-size:12px; color:#ffd700; font-weight:600;">Loading PH Time...</span>
     </div>
-    <span id="phClock" style="font-size:11px;color:#00ffaa;">PH Time</span>
+
+    <div class="header">
+      <div class="angel-sigil">👁️</div>
+      <h1>LUMIEL</h1>
+      <p>COSMICKHZ • PATTERN MYSTERY &amp; PERCEPTION ORACLE</p>
+    </div>
+
+    <!-- Automated Live PCSO Draw Board -->
+    <div class="card">
+      <div class="card-header">
+        <span>📡 Automated Draw Board</span>
+        <span id="syncStatus" style="font-size:10px; color:#87cefa;">Syncing...</span>
+      </div>
+
+      <div class="sub-label">3D LOTTO (SWERTRES) — <span id="date3d">Latest</span></div>
+      <div class="draw-grid">
+        <div class="draw-slot">
+          <div class="draw-time">2:00 PM</div>
+          <div class="draw-number" id="s3d-2pm">-- - -- - --</div>
+        </div>
+        <div class="draw-slot">
+          <div class="draw-time">5:00 PM</div>
+          <div class="draw-number" id="s3d-5pm">-- - -- - --</div>
+        </div>
+        <div class="draw-slot highlight-9pm">
+          <div class="draw-time">9:00 PM</div>
+          <div class="draw-number" id="s3d-9pm">-- - -- - --</div>
+        </div>
+      </div>
+
+      <div class="sub-label">2D LOTTO (EZ2) — <span id="date2d">Latest</span></div>
+      <div class="draw-grid">
+        <div class="draw-slot">
+          <div class="draw-time">2:00 PM</div>
+          <div class="draw-number" id="s2d-2pm">-- - --</div>
+        </div>
+        <div class="draw-slot">
+          <div class="draw-time">5:00 PM</div>
+          <div class="draw-number" id="s2d-5pm">-- - --</div>
+        </div>
+        <div class="draw-slot highlight-9pm">
+          <div class="draw-time">9:00 PM</div>
+          <div class="draw-number" id="s2d-9pm">-- - --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Questioning / Mystery / Comparison Oracle Chat -->
+    <div class="card">
+      <div class="card-header">
+        <span>✨ Kausapin si Lumiel</span>
+        <span style="font-size:10px; color:#a9a9d4;">Myth vs. Pattern</span>
+      </div>
+
+      <div class="chat-box" id="chatBox"></div>
+
+      <!-- Questioning & Comparison Chips -->
+      <div class="quick-prompts">
+        <button type="button" class="chip" onclick="askLumiel('Compare 2PM vs 9PM pattern sa 3D')">⚖️ 2PM vs 9PM Comparison</button>
+        <button type="button" class="chip" onclick="askLumiel('Anong mystery digit ang madalas lumabas?')">🔍 Hidden Digit Mystery</button>
+        <button type="button" class="chip" onclick="askLumiel('Myth vs Reality: Gumagana ba ang hot numbers?')">🧠 Bust the Myth</button>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="userInput" placeholder="Magtanong tungkol sa 3D, 2D, o pattern..." />
+        <button type="button" class="ask-btn" id="askBtn" onclick="sendInput()">ASK</button>
+      </div>
+    </div>
+
+    <div class="disclaimer-bar">
+      For statistical curiosity, pattern education, and entertainment purposes only.
+    </div>
   </div>
 
-  <div class="header">
-    <div class="angel-sigil">🪽</div>
-    <h1>LUMIEL</h1>
-    <p>3D SWERTRES • 2D EZ2 • TAGLISH ORACLE</p>
+  <script>
+    // --- 1. STATE & LIVE DATA STORAGE ---
+    var voiceOn = true;
+    var hypnoAudioOn = false;
+    var audioCtx = null;
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMIEL — Cosmickhz Pattern & Perception Oracle</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    
+    body {
+      background: #070712;
+      color: #e6e6fa;
+      min-height: 100vh;
+      padding: 18px 14px 36px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Optical Illusion Spiral Background (12% Opacity for Comfort & Fixation) */
+    .illusion-bg {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 150vmax;
+      height: 150vmax;
+      transform: translate(-50%, -50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(138, 43, 226, 0.12) 0deg 10deg,
+        rgba(10, 10, 25, 0.05) 10deg 20deg,
+        rgba(255, 215, 0, 0.08) 20deg 30deg,
+        rgba(10, 10, 25, 0.05) 30deg 40deg
+      );
+      border-radius: 50%;
+      animation: slowHypnoSpin 45s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.6s ease, filter 0.6s ease;
+    }
+
+    /* Pattern Interrupt Pulse when Lumiel reveals an answer */
+    .illusion-bg.pulse {
+      opacity: 0.35;
+      filter: brightness(1.6);
+    }
+
+    @keyframes slowHypnoSpin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 6px;
+    }
+
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .pill-btn {
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      color: #ffd700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, #ffd700, #ffb700);
+      color: #0a0a1f;
+    }
+
+    .header { text-align: center; margin-bottom: 16px; }
+
+    .angel-sigil {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 215, 0, 0.75);
+      background: radial-gradient(circle, rgba(255,215,0,0.2), rgba(18,18,48,0.8));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.3);
+    }
+
+    .header h1 {
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+
+    .header p {
+      font-size: 11px;
+      color: #a9a9d4;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: rgba(16, 16, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .sub-label {
+      font-size: 11px;
+      color: #87cefa;
+      margin: 8px 0 6px;
+      font-weight: 600;
+    }
+
+    .draw-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .draw-slot {
+      background: rgba(10, 10, 30, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .draw-slot.highlight-9pm {
+      border-color: rgba(255, 215, 0, 0.7);
+      background: rgba(255, 215, 0, 0.06);
+    }
+
+    .draw-time {
+      font-size: 10px;
+      color: #a9a9d4;
+      margin-bottom: 4px;
+    }
+
+    .draw-number {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .draw-slot.highlight-9pm .draw-number { color: #ffd700; }
+
+    /* Chat & Curiosity Hooks */
+    .chat-box {
+      height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 6px;
+      margin-bottom: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #f5f5ff;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(135, 206, 250, 0.2);
+      border: 1px solid rgba(135, 206, 250, 0.4);
+      color: #ffffff;
+    }
+
+    .speak-mini {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(255, 215, 0, 0.18);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: #ffd700;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .quick-prompts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: #f0f0ff;
+      padding: 6px 11px;
+      border-radius: 16px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chip:hover { background: rgba(255, 215, 0, 0.22); }
+
+    .input-row { display: flex; gap: 8px; }
+
+    .input-row input {
+      flex: 1;
+      background: #070718;
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .ask-btn {
+      background: linear-gradient(135deg, #ffd700, #ffb700);
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0a0a1f;
+      cursor: pointer;
+      min-width: 74px;
+    }
+
+    .disclaimer-bar {
+      text-align: center;
+      font-size: 10.5px;
+      color: #8888b0;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Optical Illusion Visual Anchor -->
+  <div class="illusion-bg" id="illusionBg"></div>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="pill-group">
+        <button type="button" class="pill-btn active" id="voiceBtn">🔊 Voice: ON</button>
+        <button type="button" class="pill-btn" id="hypnoAudioBtn">🌀 Focus Audio: OFF</button>
+      </div>
+      <span id="phClock" style="font-size:12px; color:#ffd700; font-weight:600;">Loading PH Time...</span>
+    </div>
+
+    <div class="header">
+      <div class="angel-sigil">👁️</div>
+      <h1>LUMIEL</h1>
+      <p>COSMICKHZ • PATTERN MYSTERY &amp; PERCEPTION ORACLE</p>
+    </div>
+
+    <!-- Automated Live PCSO Draw Board -->
+    <div class="card">
+      <div class="card-header">
+        <span>📡 Automated Draw Board</span>
+        <span id="syncStatus" style="font-size:10px; color:#87cefa;">Syncing...</span>
+      </div>
+
+      <div class="sub-label">3D LOTTO (SWERTRES) — <span id="date3d">Latest</span></div>
+      <div class="draw-grid">
+        <div class="draw-slot">
+          <div class="draw-time">2:00 PM</div>
+          <div class="draw-number" id="s3d-2pm">-- - -- - --</div>
+        </div>
+        <div class="draw-slot">
+          <div class="draw-time">5:00 PM</div>
+          <div class="draw-number" id="s3d-5pm">-- - -- - --</div>
+        </div>
+        <div class="draw-slot highlight-9pm">
+          <div class="draw-time">9:00 PM</div>
+          <div class="draw-number" id="s3d-9pm">-- - -- - --</div>
+        </div>
+      </div>
+
+      <div class="sub-label">2D LOTTO (EZ2) — <span id="date2d">Latest</span></div>
+      <div class="draw-grid">
+        <div class="draw-slot">
+          <div class="draw-time">2:00 PM</div>
+          <div class="draw-number" id="s2d-2pm">-- - --</div>
+        </div>
+        <div class="draw-slot">
+          <div class="draw-time">5:00 PM</div>
+          <div class="draw-number" id="s2d-5pm">-- - --</div>
+        </div>
+        <div class="draw-slot highlight-9pm">
+          <div class="draw-time">9:00 PM</div>
+          <div class="draw-number" id="s2d-9pm">-- - --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Questioning / Mystery / Comparison Oracle Chat -->
+    <div class="card">
+      <div class="card-header">
+        <span>✨ Kausapin si Lumiel</span>
+        <span style="font-size:10px; color:#a9a9d4;">Myth vs. Pattern</span>
+      </div>
+
+      <div class="chat-box" id="chatBox"></div>
+
+      <!-- Questioning & Comparison Chips -->
+      <div class="quick-prompts">
+        <button type="button" class="chip" onclick="askLumiel('Compare 2PM vs 9PM pattern sa 3D')">⚖️ 2PM vs 9PM Comparison</button>
+        <button type="button" class="chip" onclick="askLumiel('Anong mystery digit ang madalas lumabas?')">🔍 Hidden Digit Mystery</button>
+        <button type="button" class="chip" onclick="askLumiel('Myth vs Reality: Gumagana ba ang hot numbers?')">🧠 Bust the Myth</button>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="userInput" placeholder="Magtanong tungkol sa 3D, 2D, o pattern..." />
+        <button type="button" class="ask-btn" id="askBtn" onclick="sendInput()">ASK</button>
+      </div>
+    </div>
+
+    <div class="disclaimer-bar">
+      For statistical curiosity, pattern education, and entertainment purposes only.
+    </div>
   </div>
 
-  <div class="card">
-    <div class="card-header"><span>📡 PCSO Draw Board</span></div>
-    <div class="sub-label">🎯 3D LOTTO (SWERTRES)</div>
-    <div class="draw-grid">
-      <div class="draw-slot"><div class="draw-time">2:00 PM</div><div class="draw-number">9 - 4 - 2</div></div>
-      <div class="draw-slot"><div class="draw-time">5:00 PM</div><div class="draw-number">5 - 5 - 9</div></div>
-      <div class="draw-slot highlight-9pm"><div class="draw-time">🌙 9:00 PM</div><div class="draw-number">9 - 7 - 6</div></div>
-    </div>
-    <div class="sub-label">🎱 2D LOTTO (EZ2)</div>
-    <div class="draw-grid">
-      <div class="draw-slot"><div class="draw-time">2:00 PM</div><div class="draw-number">01 - 14</div></div>
-      <div class="draw-slot"><div class="draw-time">5:00 PM</div><div class="draw-number">14 - 19</div></div>
-      <div class="draw-slot highlight-9pm"><div class="draw-time">🌙 9:00 PM</div><div class="draw-number">26 - 22</div></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-header"><span>✨ Kausapin si Lumiel</span></div>
-    <div class="chat-box" id="chatBox"></div>
-
-    <div class="quick-prompts">
-      <button type="button" class="chip" onclick="askLumiel('Ano ang pattern sa 3D Swertres?')">🎯 3D Pattern</button>
-      <button type="button" class="chip" onclick="askLumiel('Ano ang angle sa 2D EZ2 9PM?')">🎱 EZ2 9PM</button>
-      <button type="button" class="chip" onclick="askLumiel('Bigyan mo ako ng payo ngayon.')">🍀 Payo</button>
-    </div>
-
-    <div class="input-row">
-      <input type="text" id="userInput" placeholder="Magtanong kay Lumiel..." />
-      <button type="button" class="ask-btn" id="askBtn" onclick="sendInput()">ASK ➤</button>
-    </div>
-  </div>
-</div>
-
-<script>
-var voiceOn = true;
-
-function speakNow(text) {
-  try {
-    if (!voiceOn || !window.speechSynthesis) return;
-    window.speechSynthesis.cancel();
-    var clean = text.replace(/[*✨🌙📊🍀🧠🪽🔊🎯🎱]/g, '');
-    var u = new SpeechSynthesisUtterance(clean);
-    u.rate = 1.02;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
-}
-
-function appendMsg(text, who) {
-  var box = document.getElementById('chatBox');
-  var div = document.createElement('div');
-  div.className = 'msg ' + who;
-  div.textContent = text;
-
-  if (who === 'bot') {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'speak-mini';
-    b.textContent = '🔊 Pakinggan';
-    b.onclick = function() { speakNow(text); };
-    div.appendChild(document.createElement('br'));
-    div.appendChild(b);
-    speakNow(text);
-  }
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
-}
-
-function askLumiel(q) {
-  if (!q) return;
-  appendMsg(q, 'user');
-  var lower = q.toLowerCase();
-  var reply = "Nandito ako! Sa 3D (9-7-6) at EZ2 (26-22) cycle natin, malakas ang vibration ng 4-7-2 at 14-26. Ano pa ang gusto mong itanong?";
-  if (lower.indexOf('3d') !== -1) {
-    reply = "Sa 3D Swertres (9-4-2, 5-5-9, 9-7-6), laging lumalabas ang 9. Subukan mong bantayan ang mirror nito na 4 sa next draw!";
-  } else if (lower.indexOf('ez2') !== -1 || lower.indexOf('2d') !== -1) {
-    reply = "Sa 2D EZ2 (01-14, 14-19, 26-22), umulit ang 14 at lumabas ang 26-22 sa 9PM. Magandang bantayan ang 14-26 o 07-22!";
-  } else if (lower.indexOf('payo') !== -1) {
-    reply = "Tandaan: ang AI ay gabay lang sa patterns, kaya laging pairalin ang disiplina at malinaw na isip sa bawat desisyon.";
-  }
-  setTimeout(function() { appendMsg(reply, 'bot'); }, 200);
-}
-
-function sendInput() {
-  var inp = document.getElementById('userInput');
-  var val = inp.value.trim();
-  if (!val) return;
-  inp.value = '';
-  askLumiel(val);
-}
-
-document.getElementById('userInput').addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') sendInput();
-});
-
-document.getElementById('voiceBtn').onclick = function() {
-  voiceOn = !voiceOn;
-  this.textContent = voiceOn ? '🔊 Voice: ON' : '🔇 Voice: OFF';
-  this.classList.toggle('active', voiceOn);
-  if (!voiceOn && window.speechSynthesis) window.speechSynthesis.cancel();
-};
-
-setInterval(function() {
-  document.getElementById('phClock').textContent = new Date().toLocaleTimeString('en-PH', { timeZone: 'Asia/Manila' });
-}, 1000);
-
-appendMsg("Kumusta! Gumagana na ang ASK button at Taglish voice. Magtanong ka lang sa ibaba!", "bot");
-</script>
-</body>
-</html>
+  <script>
+    // --- 1. STATE & LIVE DATA STORAGE ---
+    var voiceOn = true;
+    var hypnoAudioOn = false;
+    var audioCtx = null;
