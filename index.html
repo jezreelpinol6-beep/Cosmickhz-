@@ -41,7 +41,7 @@ h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-
   <div style="font-size:11px;color:#00ffcc;font-weight:800;margin-bottom:4px">🧠 FREQUENCY ILLUSION SCANNER</div>
   <div id="ai" style="font-size:12px;line-height:1.5;color:#e0e7ff"></div>
 </div>
-<div class="nt">For statistical curiosity, pattern education & entertainment only.</div>
+<div class="nt" id="ts">For statistical curiosity, pattern education & entertainment only.</div>
 <script>
 const FB={
   d3:[{t:"2PM",n:"3-6-2"},{t:"5PM",n:"6-0-5"},{t:"9PM",n:"4-7-8"}],
@@ -49,51 +49,52 @@ const FB={
   st:[{t:"PARES",n:"12-34"},{t:"SWER2",n:"08-21"},{t:"SWER3",n:"4-1-8"}]
 };
 
-function draw(d,ok){
+function draw(d,ok,updated){
   const s=document.getElementById("s");
-  s.textContent=ok?"● LIVE SYNC":"● CACHED ↻";
+  s.textContent=ok?"● LIVE":"● CACHED ↻";
   s.className=ok?"b":"b x";
+  if(updated) document.getElementById("ts").textContent=`Last Sync: ${updated} · For statistical curiosity & entertainment only.`;
   const r=(i,a)=>document.getElementById(i).innerHTML=a.map((v,k)=>`<div class="x ${k==2?'h':''}"><div class="t">${v.t}</div><div class="n">${v.n}</div></div>`).join("");
   r("g3",d.d3);r("g2",d.d2);r("gs",d.st);
   const f={};[...d.d3,...d.st].map(x=>x.n).join("").replace(/\D/g,"").split("").forEach(c=>f[c]=(f[c]||0)+1);
-  let md="",mc=0;for(const k in f)if(f[k]>mc){mc=f[k];md=k}
+  let md="1",mc=0;for(const k in f)if(f[k]>mc){mc=f[k];md=k}
   document.getElementById("ai").textContent=`Pattern Alert: Ang numerong "${md}" ay lumitaw nang ${mc} beses sa 3D & STL cycle ngayon (Frequency Illusion).`;
 }
 
 async function load(){
   document.getElementById("s").textContent="SYNCING...";
   try{
-    // Kukuha sa auto-updated JSON (GitHub Action) o direktang third-party API
-    let res = await fetch("./results.json?t=" + Date.now()).catch(() => null);
-    if (!res || !res.ok) {
-      res = await fetch("https://pcsolotto.org");
-    }
+    const res = await fetch("./results.json?t=" + Date.now(), {cache: "no-store"});
+    if(!res.ok) throw new Error("Missing JSON");
     const j = await res.json();
-    const a = Array.isArray(j) ? j : (j.results || j.data || j.draws || []);
-    const str = x => JSON.stringify(x).toUpperCase();
-    const f = (g,t) => a.find(x => str(x).includes(g) && (!t || str(x).includes(t)));
-    const n = (x, def) => {
-      if(!x) return def;
-      const v = x.combinations || x.result || x.numbers || x.winning_numbers || x.combination;
-      return Array.isArray(v) ? v.join("-") : String(v).replace(/,/g,"-");
-    };
-
-    const s2 = n(f("3D","2PM"), FB.d3[0].n), s5 = n(f("3D","5PM"), FB.d3[1].n), s9 = n(f("3D","9PM"), FB.d3[2].n);
-    const e2 = n(f("2D","2PM"), FB.d2[0].n), e5 = n(f("2D","5PM"), FB.d2[1].n), e9 = n(f("2D","9PM"), FB.d2[2].n);
-    const sp = n(f("PARES",""), FB.st[0].n), s2l = n(f("SWER2",""), FB.st[1].n), s3l = n(f("SWER3",""), FB.st[2].n);
+    const has3d = j["3d"] && j["3d"]["2PM"];
+    const has2d = j["2d"] && j["2d"]["2PM"];
+    if(!has3d && !has2d) throw new Error("Empty data");
 
     draw({
-      d3:[{t:"2PM",n:s2},{t:"5PM",n:s5},{t:"9PM",n:s9}],
-      d2:[{t:"2PM",n:e2},{t:"5PM",n:e5},{t:"9PM",n:e9}],
-      st:[{t:"PARES",n:sp},{t:"SWER2",n:s2l},{t:"SWER3",n:s3l}]
-    }, a.length > 0);
+      d3:[
+        {t:"2PM", n: j["3d"]["2PM"] || FB.d3[0].n},
+        {t:"5PM", n: j["3d"]["5PM"] || FB.d3[1].n},
+        {t:"9PM", n: j["3d"]["9PM"] || FB.d3[2].n}
+      ],
+      d2:[
+        {t:"2PM", n: j["2d"]["2PM"] || FB.d2[0].n},
+        {t:"5PM", n: j["2d"]["5PM"] || FB.d2[1].n},
+        {t:"9PM", n: j["2d"]["9PM"] || FB.d2[2].n}
+      ],
+      st:[
+        {t:"PARES", n: (j.stl && j.stl.PARES) || FB.st[0].n},
+        {t:"SWER2", n: (j.stl && j.stl.SWER2) || FB.st[1].n},
+        {t:"SWER3", n: (j.stl && j.stl.SWER3) || FB.st[2].n}
+      ]
+    }, true, j.updated);
   }catch(e){
     draw(FB, false);
   }
 }
 
 load();
-setInterval(load, 300000); // Auto-refresh tuwing 5 minuto
+setInterval(load, 180000);
 </script>
 </body>
 </html>
