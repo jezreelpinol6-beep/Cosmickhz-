@@ -11,7 +11,7 @@ body{background:#090418;color:#fff;min-height:100vh;display:flex;flex-direction:
 .ov{position:fixed;inset:0;background:radial-gradient(circle,transparent 20%,#090418ee 85%);z-index:-1}
 @keyframes s{to{transform:rotate(360deg)}}
 h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:5px;font-size:26px;font-weight:900;filter:drop-shadow(0 0 10px #ff00cc88)}
-.sub{font-size:10px;color:#00ffcc;letter-spacing:1.5px;margin-bottom:14px;font-weight:700}
+.sub{font-size:10px;color:#00ffcc;letter-spacing:1.5px;margin-bottom:14px;font-weight:700;text-align:center}
 .c{width:100%;max-width:410px;background:#130b2ed9;border:1.5px solid #ff00cc66;box-shadow:0 0 20px #7000ff44;border-radius:16px;padding:14px;margin-bottom:12px;backdrop-filter:blur(10px)}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#facc15}
 .b{padding:3px 10px;border-radius:20px;background:#00ffcc22;color:#00ffcc;border:1px solid #00ffcc;box-shadow:0 0 8px #00ffcc55;cursor:pointer}
@@ -27,9 +27,9 @@ h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-
 </style>
 <div class="bg"></div><div class="ov"></div>
 <h1>👁️ LUMIEL</h1>
-<div class="sub">COSMICKHZ • AUTOMATED PATTERN ORACLE</div>
+<div class="sub">THE BRAIN MAGIC & PATTERN ILLUSION SHOW</div>
 <div class="c">
-  <div class="top"><span>⚡ LIVE DRAW BOARD</span><span id="s" class="b" onclick="load(1)">SYNCING...</span></div>
+  <div class="top"><span>⚡ LIVE DRAW BOARD</span><span id="s" class="b" onclick="load()">SYNCING...</span></div>
   <div class="l">3D LOTTO (SWERTRES)</div><div class="g" id="g3"></div>
   <div class="l">2D LOTTO (EZ2)</div><div class="g" id="g2"></div>
   <div class="l">STL (PARES • SWER2 • SWER3)</div><div class="g" id="gs"></div>
@@ -56,29 +56,27 @@ function draw(d,ok){
   document.getElementById("ai").textContent=mc>1?`Pattern Alert: Ang numerong "${md}" ay lumitaw nang ${mc} beses sa 3D & STL cycle ngayon (Frequency Illusion).`:"Walang paulit-ulit na digit sa kasalukuyang cycle.";
 }
 async function load(){
-  const feeds=[
-    "https://codetabs.com",
-    "https://allorigins.win"+encodeURIComponent("https://pcsodraw.com"),
-    "https://api.rss2json.com/v1/api.json?rss_url=https://pcsodraw.com"
-  ];
-  for(const u of feeds){
-    try{
-      const q=await fetch(u);
-      if(!q.ok)continue;
-      const txt=await q.text();
-      const g=re=>{const m=txt.match(re);return m?m.at(1):"--"};
-      const s2=g(/3D[^0-9]*2\s*PM[^0-9]*(\d-\d-\d)/i),s5=g(/3D[^0-9]*5\s*PM[^-0-9]*(\d-\d-\d)/i),s9=g(/3D[^0-9]*9\s*PM[^0-9]*(\d-\d-\d)/i);
-      const e2=g(/2D[^0-9]*2\s*PM[^0-9]*(\d{2}-\d{2})/i),e5=g(/2D[^0-9]*5\s*PM[^0-9]*(\d{2}-\d{2})/i),e9=g(/2D[^0-9]*9\s*PM[^0-9]*(\d{2}-\d{2})/i);
-      const sp=g(/Pares[^0-9]*(\d{2}-\d{2})/i),s2l=g(/Swer2[^0-9]*(\d{2}-\d{2})/i),s3l=g(/Swer3[^0-9]*(\d-\d-\d)/i);
-      if(s2!=="--"||s5!=="--"||s9!=="--"){
-        draw({
-          d3:[{t:"2PM",n:s2},{t:"5PM",n:s5},{t:"9PM",n:s9}],
-          d2:[{t:"2PM",n:e2},{t:"5PM",n:e5},{t:"9PM",n:e9}],
-          st:[{t:"PARES",n:sp},{t:"SWER2",n:s2l},{t:"SWER3",n:s3l}]
-        },1);return;
-      }
-    }catch{}
-  }
+  try{
+    const q=await fetch("https://github.io"+Date.now());
+    const j=await q.json(),l=Array.isArray(j)?j:(j.results||j.data||j.draws||[]);
+    const str=x=>JSON.stringify(x).toUpperCase();
+    const f=(g,t)=>l.find(x=>str(x).includes(g)&&(!t||str(x).includes(t)));
+    const m=x=>{
+      if(!x)return"--";
+      const v=x.combinations||x.result||x.numbers||x.winning_numbers||x.combination;
+      return Array.isArray(v)?v.join("-"):(v?String(v).replace(/,/g,"-"):"--");
+    };
+    const s2=f("3D","2PM"),s5=f("3D","5PM"),s9=f("3D","9PM");
+    const e2=f("2D","2PM"),e5=f("2D","5PM"),e9=f("2D","9PM");
+    const sp=f("PARES",""),s2l=f("SWER2",""),s3l=f("SWER3","");
+    if(s2||s5||s9){
+      draw({
+        d3:[{t:"2PM",n:m(s2)},{t:"5PM",n:m(s5)},{t:"9PM",n:m(s9)}],
+        d2:[{t:"2PM",n:m(e2)},{t:"5PM",n:m(e5)},{t:"9PM",n:m(e9)}],
+        st:[{t:"PARES",n:m(sp)},{t:"SWER2",n:m(s2l)},{t:"SWER3",n:m(s3l)}]
+      },1);return;
+    }
+  }catch{}
   draw(FB,0);
 }
 load();setInterval(load,3e5);
