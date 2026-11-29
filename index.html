@@ -6,7 +6,6 @@
   <title>LUMIEL — Cosmickhz Pattern & Perception Oracle</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    
     body {
       background: #070712;
       color: #e6e6fa;
@@ -15,7 +14,6 @@
       overflow-x: hidden;
       position: relative;
     }
-
     .illusion-bg {
       position: fixed;
       top: 50%;
@@ -36,35 +34,14 @@
       z-index: 0;
       transition: opacity 0.6s ease, filter 0.6s ease;
     }
-
-    .illusion-bg.pulse {
-      opacity: 0.35;
-      filter: brightness(1.6);
-    }
-
+    .illusion-bg.pulse { opacity: 0.35; filter: brightness(1.6); }
     @keyframes slowHypnoSpin {
       0% { transform: translate(-50%, -50%) rotate(0deg); }
       100% { transform: translate(-50%, -50%) rotate(360deg); }
     }
-
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 10;
-    }
-
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 6px;
-    }
-
+    .container { max-width: 640px; margin: 0 auto; position: relative; z-index: 10; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 6px; }
     .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
-
     .pill-btn {
       background: rgba(255, 215, 0, 0.12);
       border: 1px solid rgba(255, 215, 0, 0.4);
@@ -74,44 +51,18 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
     }
-
-    .pill-btn.active {
-      background: linear-gradient(135deg, #ffd700, #ffb700);
-      color: #0a0a1f;
-    }
-
+    .pill-btn.active { background: linear-gradient(135deg, #ffd700, #ffb700); color: #0a0a1f; }
     .header { text-align: center; margin-bottom: 16px; }
-
     .angel-sigil {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 8px;
-      border-radius: 50%;
+      width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%;
       border: 2px solid rgba(255, 215, 0, 0.75);
       background: radial-gradient(circle, rgba(255,215,0,0.2), rgba(18,18,48,0.8));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
       box-shadow: 0 0 18px rgba(255, 215, 0, 0.3);
     }
-
-    .header h1 {
-      font-size: 22px;
-      letter-spacing: 3px;
-      color: #ffd700;
-      text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
-    }
-
-    .header p {
-      font-size: 11px;
-      color: #a9a9d4;
-      letter-spacing: 1px;
-      margin-top: 4px;
-    }
-
+    .header h1 { font-size: 22px; letter-spacing: 3px; color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+    .header p { font-size: 11px; color: #a9a9d4; letter-spacing: 1px; margin-top: 4px; }
     .card {
       background: rgba(16, 16, 42, 0.88);
       backdrop-filter: blur(8px);
@@ -121,163 +72,29 @@
       margin-bottom: 14px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #ffd700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    .sub-label {
-      font-size: 11px;
-      color: #87cefa;
-      margin: 8px 0 6px;
-      font-weight: 600;
-    }
-
-    .draw-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .draw-slot {
-      background: rgba(10, 10, 30, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-
-    .draw-slot.highlight-9pm {
-      border-color: rgba(255, 215, 0, 0.7);
-      background: rgba(255, 215, 0, 0.06);
-    }
-
-    .draw-time {
-      font-size: 10px;
-      color: #a9a9d4;
-      margin-bottom: 4px;
-    }
-
-    .draw-number {
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 1px;
-    }
-
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: #ffd700; text-transform: uppercase; }
+    .sub-label { font-size: 11px; color: #87cefa; margin: 8px 0 6px; font-weight: 600; }
+    .draw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+    .draw-slot { background: rgba(10, 10, 30, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 10px 6px; text-align: center; }
+    .draw-slot.highlight-9pm { border-color: rgba(255, 215, 0, 0.7); background: rgba(255, 215, 0, 0.06); }
+    .draw-time { font-size: 10px; color: #a9a9d4; margin-bottom: 4px; }
+    .draw-number { font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: 1px; }
     .draw-slot.highlight-9pm .draw-number { color: #ffd700; }
-
-    .chat-box {
-      height: 240px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 6px;
-      margin-bottom: 10px;
-      scroll-behavior: smooth;
-    }
-
-    .msg {
-      max-width: 86%;
-      padding: 10px 13px;
-      border-radius: 14px;
-      font-size: 13.5px;
-      line-height: 1.48;
-    }
-
-    .msg.bot {
-      align-self: flex-start;
-      background: rgba(255, 215, 0, 0.12);
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      color: #f5f5ff;
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: rgba(135, 206, 250, 0.2);
-      border: 1px solid rgba(135, 206, 250, 0.4);
-      color: #ffffff;
-    }
-
-    .speak-mini {
-      display: inline-block;
-      margin-top: 6px;
-      background: rgba(255, 215, 0, 0.18);
-      border: 1px solid rgba(255, 215, 0, 0.45);
-      color: #ffd700;
-      font-size: 11px;
-      padding: 4px 9px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .quick-prompts {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .chip {
-      background: rgba(255, 215, 0, 0.08);
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      color: #f0f0ff;
-      padding: 6px 11px;
-      border-radius: 16px;
-      font-size: 11.5px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .chip:hover { background: rgba(255, 215, 0, 0.22); }
-
+    .chat-box { height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px; margin-bottom: 10px; }
+    .msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.48; }
+    .msg.bot { align-self: flex-start; background: rgba(255, 215, 0, 0.12); border: 1px solid rgba(255, 215, 0, 0.3); color: #f5f5ff; }
+    .msg.user { align-self: flex-end; background: rgba(135, 206, 250, 0.2); border: 1px solid rgba(135, 206, 250, 0.4); color: #ffffff; }
+    .speak-mini { display: inline-block; margin-top: 6px; background: rgba(255, 215, 0, 0.18); border: 1px solid rgba(255, 215, 0, 0.45); color: #ffd700; font-size: 11px; padding: 4px 9px; border-radius: 10px; cursor: pointer; }
+    .quick-prompts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip { background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.35); color: #f0f0ff; padding: 6px 11px; border-radius: 16px; font-size: 11.5px; cursor: pointer; }
     .input-row { display: flex; gap: 8px; }
-
-    .input-row input {
-      flex: 1;
-      background: #070718;
-      border: 1px solid rgba(255, 215, 0, 0.45);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .ask-btn {
-      background: linear-gradient(135deg, #ffd700, #ffb700);
-      border: none;
-      border-radius: 12px;
-      padding: 0 18px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #0a0a1f;
-      cursor: pointer;
-      min-width: 74px;
-    }
-
-    .disclaimer-bar {
-      text-align: center;
-      font-size: 10.5px;
-      color: #8888b0;
-      margin-top: 8px;
-    }
+    .input-row input { flex: 1; background: #070718; border: 1px solid rgba(255, 215, 0, 0.45); border-radius: 12px; padding: 11px 14px; color: #fff; font-size: 14px; outline: none; }
+    .ask-btn { background: linear-gradient(135deg, #ffd700, #ffb700); border: none; border-radius: 12px; padding: 0 18px; font-size: 14px; font-weight: 800; color: #0a0a1f; cursor: pointer; min-width: 74px; }
+    .disclaimer-bar { text-align: center; font-size: 10.5px; color: #8888b0; margin-top: 8px; }
   </style>
 </head>
 <body>
-
   <div class="illusion-bg" id="illusionBg"></div>
-
   <div class="container">
     <div class="top-bar">
       <div class="pill-group">
@@ -286,85 +103,49 @@
       </div>
       <span id="phClock" style="font-size:12px; color:#ffd700; font-weight:600;">Loading PH Time...</span>
     </div>
-
     <div class="header">
       <div class="angel-sigil">👁️</div>
       <h1>LUMIEL</h1>
       <p>COSMICKHZ • PATTERN MYSTERY &amp; PERCEPTION ORACLE</p>
     </div>
-
     <div class="card">
       <div class="card-header">
         <span>📡 Automated Draw Board</span>
         <span id="syncStatus" style="font-size:10px; color:#87cefa;">Syncing...</span>
       </div>
-
       <div class="sub-label">3D LOTTO (SWERTRES) — <span id="date3d">Latest</span></div>
       <div class="draw-grid">
-        <div class="draw-slot">
-          <div class="draw-time">2:00 PM</div>
-          <div class="draw-number" id="s3d-2pm">-- - -- - --</div>
-        </div>
-        <div class="draw-slot">
-          <div class="draw-time">5:00 PM</div>
-          <div class="draw-number" id="s3d-5pm">-- - -- - --</div>
-        </div>
-        <div class="draw-slot highlight-9pm">
-          <div class="draw-time">9:00 PM</div>
-          <div class="draw-number" id="s3d-9pm">-- - -- - --</div>
-        </div>
+        <div class="draw-slot"><div class="draw-time">2:00 PM</div><div class="draw-number" id="s3d-2pm">-- - -- - --</div></div>
+        <div class="draw-slot"><div class="draw-time">5:00 PM</div><div class="draw-number" id="s3d-5pm">-- - -- - --</div></div>
+        <div class="draw-slot highlight-9pm"><div class="draw-time">9:00 PM</div><div class="draw-number" id="s3d-9pm">-- - -- - --</div></div>
       </div>
-
       <div class="sub-label">2D LOTTO (EZ2) — <span id="date2d">Latest</span></div>
       <div class="draw-grid">
-        <div class="draw-slot">
-          <div class="draw-time">2:00 PM</div>
-          <div class="draw-number" id="s2d-2pm">-- - --</div>
-        </div>
-        <div class="draw-slot">
-          <div class="draw-time">5:00 PM</div>
-          <div class="draw-number" id="s2d-5pm">-- - --</div>
-        </div>
-        <div class="draw-slot highlight-9pm">
-          <div class="draw-time">9:00 PM</div>
-          <div class="draw-number" id="s2d-9pm">-- - --</div>
-        </div>
+        <div class="draw-slot"><div class="draw-time">2:00 PM</div><div class="draw-number" id="s2d-2pm">-- - --</div></div>
+        <div class="draw-slot"><div class="draw-time">5:00 PM</div><div class="draw-number" id="s2d-5pm">-- - --</div></div>
+        <div class="draw-slot highlight-9pm"><div class="draw-time">9:00 PM</div><div class="draw-number" id="s2d-9pm">-- - --</div></div>
       </div>
     </div>
-
     <div class="card">
       <div class="card-header">
         <span>✨ Kausapin si Lumiel</span>
         <span style="font-size:10px; color:#a9a9d4;">Myth vs. Pattern</span>
       </div>
-
       <div class="chat-box" id="chatBox"></div>
-
       <div class="quick-prompts">
         <button type="button" class="chip" onclick="askLumiel('Compare 2PM vs 9PM pattern sa 3D')">⚖️ 2PM vs 9PM Comparison</button>
         <button type="button" class="chip" onclick="askLumiel('Anong mystery digit ang madalas lumabas?')">🔍 Hidden Digit Mystery</button>
         <button type="button" class="chip" onclick="askLumiel('Myth vs Reality: Gumagana ba ang hot numbers?')">🧠 Bust the Myth</button>
       </div>
-
       <div class="input-row">
         <input type="text" id="userInput" placeholder="Magtanong tungkol sa 3D, 2D, o pattern..." />
         <button type="button" class="ask-btn" id="askBtn" onclick="sendInput()">ASK</button>
       </div>
     </div>
-
-    <div class="disclaimer-bar">
-      For statistical curiosity, pattern education, and entertainment purposes only.
-    </div>
+    <div class="disclaimer-bar">For statistical curiosity, pattern education, and entertainment purposes only.</div>
   </div>
-
   <script>
-    var voiceOn = true;
-    var hypnoAudioOn = false;
-    var audioCtx = null;
-    var droneOsc1 = null;
-    var droneOsc2 = null;
-    var droneGain = null;
-
+    var voiceOn = true, hypnoAudioOn = false, audioCtx = null, droneOsc1 = null, droneOsc2 = null, droneGain = null;
     var liveData = {
       d3: { "2pm": "9 - 4 - 2", "5pm": "5 - 5 - 9", "9pm": "9 - 7 - 6", date: "Latest" },
       d2: { "2pm": "01 - 14", "5pm": "14 - 19", "9pm": "26 - 22", date: "Latest" }
@@ -373,378 +154,148 @@
     async function loadAutomatedResults() {
       var statusEl = document.getElementById('syncStatus');
       try {
-<!DOCTYPE html>
-<html lang="tl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUMIEL — Cosmickhz Pattern & Perception Oracle</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    
-    body {
-      background: #070712;
-      color: #e6e6fa;
-      min-height: 100vh;
-      padding: 18px 14px 36px;
-      overflow-x: hidden;
-      position: relative;
+        var res = await fetch('results.json?t=' + Date.now());
+        if (!res.ok) throw new Error('No results.json');
+        var json = await res.json();
+        var draws = Array.isArray(json) ? json : (json.draws || json.results || []);
+        draws.forEach(function(item) {
+          var game = String(item.game || item.type || '').toLowerCase();
+          var time = String(item.session || item.time || '').toLowerCase();
+          var nums = Array.isArray(item.numbers) ? item.numbers.join(' - ') : String(item.numbers || '');
+          if (game.indexOf('3d') !== -1 || game.indexOf('swertres') !== -1) {
+            if (time.indexOf('2') !== -1) liveData.d3["2pm"] = nums;
+            if (time.indexOf('5') !== -1) liveData.d3["5pm"] = nums;
+            if (time.indexOf('9') !== -1) liveData.d3["9pm"] = nums;
+            if (item.date) liveData.d3.date = item.date;
+          }
+          if (game.indexOf('2d') !== -1 || game.indexOf('ez2') !== -1) {
+            if (time.indexOf('2') !== -1) liveData.d2["2pm"] = nums;
+            if (time.indexOf('5') !== -1) liveData.d2["5pm"] = nums;
+            if (time.indexOf('9') !== -1) liveData.d2["9pm"] = nums;
+            if (item.date) liveData.d2.date = item.date;
+          }
+        });
+        statusEl.textContent = "🟢 Live Synced";
+      } catch (err) {
+        statusEl.textContent = "🟡 Cached Board";
+      }
+      document.getElementById('s3d-2pm').textContent = liveData.d3["2pm"];
+      document.getElementById('s3d-5pm').textContent = liveData.d3["5pm"];
+      document.getElementById('s3d-9pm').textContent = liveData.d3["9pm"];
+      document.getElementById('date3d').textContent = liveData.d3.date;
+      document.getElementById('s2d-2pm').textContent = liveData.d2["2pm"];
+      document.getElementById('s2d-5pm').textContent = liveData.d2["5pm"];
+      document.getElementById('s2d-9pm').textContent = liveData.d2["9pm"];
+      document.getElementById('date2d').textContent = liveData.d2.date;
     }
 
-    .illusion-bg {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 150vmax;
-      height: 150vmax;
-      transform: translate(-50%, -50%);
-      background: repeating-conic-gradient(
-        from 0deg,
-        rgba(138, 43, 226, 0.12) 0deg 10deg,
-        rgba(10, 10, 25, 0.05) 10deg 20deg,
-        rgba(255, 215, 0, 0.08) 20deg 30deg,
-        rgba(10, 10, 25, 0.05) 30deg 40deg
-      );
-      border-radius: 50%;
-      animation: slowHypnoSpin 45s linear infinite;
-      pointer-events: none;
-      z-index: 0;
-      transition: opacity 0.6s ease, filter 0.6s ease;
+    function toggleHypnoAudio() {
+      var btn = document.getElementById('hypnoAudioBtn');
+      if (!hypnoAudioOn) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        droneOsc1 = audioCtx.createOscillator();
+        droneOsc2 = audioCtx.createOscillator();
+        droneGain = audioCtx.createGain();
+        droneOsc1.type = 'sine'; droneOsc2.type = 'sine';
+        droneOsc1.frequency.value = 140; droneOsc2.frequency.value = 154;
+        droneGain.gain.value = 0.035;
+        droneOsc1.connect(droneGain); droneOsc2.connect(droneGain); droneGain.connect(audioCtx.destination);
+        droneOsc1.start(); droneOsc2.start();
+        hypnoAudioOn = true; btn.textContent = "🌀 Focus Audio: ON"; btn.classList.add('active');
+      } else {
+        if (droneOsc1) { droneOsc1.stop(); droneOsc1.disconnect(); }
+        if (droneOsc2) { droneOsc2.stop(); droneOsc2.disconnect(); }
+        hypnoAudioOn = false; btn.textContent = "🌀 Focus Audio: OFF"; btn.classList.remove('active');
+      }
     }
 
-    .illusion-bg.pulse {
-      opacity: 0.35;
-      filter: brightness(1.6);
+    function triggerPatternInterrupt() {
+      var bg = document.getElementById('illusionBg');
+      bg.classList.add('pulse');
+      setTimeout(function() { bg.classList.remove('pulse'); }, 1400);
+      if (hypnoAudioOn && audioCtx) {
+        var chime = audioCtx.createOscillator(), chimeGain = audioCtx.createGain();
+        chime.type = 'triangle';
+        chime.frequency.setValueAtTime(528, audioCtx.currentTime);
+        chime.frequency.exponentialRampToValueAtTime(264, audioCtx.currentTime + 0.6);
+        chimeGain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        chimeGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+        chime.connect(chimeGain); chimeGain.connect(audioCtx.destination);
+        chime.start(); chime.stop(audioCtx.currentTime + 0.6);
+      }
     }
 
-    @keyframes slowHypnoSpin {
-      0% { transform: translate(-50%, -50%) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    function analyzeLiveNumbers() {
+      var all3d = (liveData.d3["2pm"] + " " + liveData.d3["5pm"] + " " + liveData.d3["9pm"]).match(/\d/g) || [];
+      var counts = {}, topDigit = "9", topFreq = 0;
+      for (var i = 0; i < all3d.length; i++) {
+        var d = all3d[i];
+        counts[d] = (counts[d] || 0) + 1;
+        if (counts[d] > topFreq) { topFreq = counts[d]; topDigit = d; }
+      }
+      return { topDigit: topDigit, topFreq: topFreq || 2 };
     }
 
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 10;
-    }
-
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 6px;
-    }
-
-    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    .pill-btn {
-      background: rgba(255, 215, 0, 0.12);
-      border: 1px solid rgba(255, 215, 0, 0.4);
-      color: #ffd700;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .pill-btn.active {
-      background: linear-gradient(135deg, #ffd700, #ffb700);
-      color: #0a0a1f;
-    }
-
-    .header { text-align: center; margin-bottom: 16px; }
-
-    .angel-sigil {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 8px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 215, 0, 0.75);
-      background: radial-gradient(circle, rgba(255,215,0,0.2), rgba(18,18,48,0.8));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      box-shadow: 0 0 18px rgba(255, 215, 0, 0.3);
-    }
-
-    .header h1 {
-      font-size: 22px;
-      letter-spacing: 3px;
-      color: #ffd700;
-      text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
-    }
-
-    .header p {
-      font-size: 11px;
-      color: #a9a9d4;
-      letter-spacing: 1px;
-      margin-top: 4px;
-    }
-
-    .card {
-      background: rgba(16, 16, 42, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 215, 0, 0.28);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #ffd700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    .sub-label {
-      font-size: 11px;
-      color: #87cefa;
-      margin: 8px 0 6px;
-      font-weight: 600;
-    }
-
-    .draw-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .draw-slot {
-      background: rgba(10, 10, 30, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-
-    .draw-slot.highlight-9pm {
-      border-color: rgba(255, 215, 0, 0.7);
-      background: rgba(255, 215, 0, 0.06);
-    }
-
-    .draw-time {
-      font-size: 10px;
-      color: #a9a9d4;
-      margin-bottom: 4px;
-    }
-
-    .draw-number {
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 1px;
-    }
-
-    .draw-slot.highlight-9pm .draw-number { color: #ffd700; }
-
-    .chat-box {
-      height: 240px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 6px;
-      margin-bottom: 10px;
-      scroll-behavior: smooth;
-    }
-
-    .msg {
-      max-width: 86%;
-      padding: 10px 13px;
-      border-radius: 14px;
-      font-size: 13.5px;
-      line-height: 1.48;
-    }
-
-    .msg.bot {
-      align-self: flex-start;
-      background: rgba(255, 215, 0, 0.12);
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      color: #f5f5ff;
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: rgba(135, 206, 250, 0.2);
-      border: 1px solid rgba(135, 206, 250, 0.4);
-      color: #ffffff;
-    }
-
-    .speak-mini {
-      display: inline-block;
-      margin-top: 6px;
-      background: rgba(255, 215, 0, 0.18);
-      border: 1px solid rgba(255, 215, 0, 0.45);
-      color: #ffd700;
-      font-size: 11px;
-      padding: 4px 9px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .quick-prompts {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .chip {
-      background: rgba(255, 215, 0, 0.08);
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      color: #f0f0ff;
-      padding: 6px 11px;
-      border-radius: 16px;
-      font-size: 11.5px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .chip:hover { background: rgba(255, 215, 0, 0.22); }
-
-    .input-row { display: flex; gap: 8px; }
-
-    .input-row input {
-      flex: 1;
-      background: #070718;
-      border: 1px solid rgba(255, 215, 0, 0.45);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .ask-btn {
-      background: linear-gradient(135deg, #ffd700, #ffb700);
-      border: none;
-      border-radius: 12px;
-      padding: 0 18px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #0a0a1f;
-      cursor: pointer;
-      min-width: 74px;
-    }
-
-    .disclaimer-bar {
-      text-align: center;
-      font-size: 10.5px;
-      color: #8888b0;
-      margin-top: 8px;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="illusion-bg" id="illusionBg"></div>
-
-  <div class="container">
-    <div class="top-bar">
-      <div class="pill-group">
-        <button type="button" class="pill-btn active" id="voiceBtn">🔊 Voice: ON</button>
-        <button type="button" class="pill-btn" id="hypnoAudioBtn">🌀 Focus Audio: OFF</button>
-      </div>
-      <span id="phClock" style="font-size:12px; color:#ffd700; font-weight:600;">Loading PH Time...</span>
-    </div>
-
-    <div class="header">
-      <div class="angel-sigil">👁️</div>
-      <h1>LUMIEL</h1>
-      <p>COSMICKHZ • PATTERN MYSTERY &amp; PERCEPTION ORACLE</p>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <span>📡 Automated Draw Board</span>
-        <span id="syncStatus" style="font-size:10px; color:#87cefa;">Syncing...</span>
-      </div>
-
-      <div class="sub-label">3D LOTTO (SWERTRES) — <span id="date3d">Latest</span></div>
-      <div class="draw-grid">
-        <div class="draw-slot">
-          <div class="draw-time">2:00 PM</div>
-          <div class="draw-number" id="s3d-2pm">-- - -- - --</div>
-        </div>
-        <div class="draw-slot">
-          <div class="draw-time">5:00 PM</div>
-          <div class="draw-number" id="s3d-5pm">-- - -- - --</div>
-        </div>
-        <div class="draw-slot highlight-9pm">
-          <div class="draw-time">9:00 PM</div>
-          <div class="draw-number" id="s3d-9pm">-- - -- - --</div>
-        </div>
-      </div>
-
-      <div class="sub-label">2D LOTTO (EZ2) — <span id="date2d">Latest</span></div>
-      <div class="draw-grid">
-        <div class="draw-slot">
-          <div class="draw-time">2:00 PM</div>
-          <div class="draw-number" id="s2d-2pm">-- - --</div>
-        </div>
-        <div class="draw-slot">
-          <div class="draw-time">5:00 PM</div>
-          <div class="draw-number" id="s2d-5pm">-- - --</div>
-        </div>
-        <div class="draw-slot highlight-9pm">
-          <div class="draw-time">9:00 PM</div>
-          <div class="draw-number" id="s2d-9pm">-- - --</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <span>✨ Kausapin si Lumiel</span>
-        <span style="font-size:10px; color:#a9a9d4;">Myth vs. Pattern</span>
-      </div>
-
-      <div class="chat-box" id="chatBox"></div>
-
-      <div class="quick-prompts">
-        <button type="button" class="chip" onclick="askLumiel('Compare 2PM vs 9PM pattern sa 3D')">⚖️ 2PM vs 9PM Comparison</button>
-        <button type="button" class="chip" onclick="askLumiel('Anong mystery digit ang madalas lumabas?')">🔍 Hidden Digit Mystery</button>
-        <button type="button" class="chip" onclick="askLumiel('Myth vs Reality: Gumagana ba ang hot numbers?')">🧠 Bust the Myth</button>
-      </div>
-
-      <div class="input-row">
-        <input type="text" id="userInput" placeholder="Magtanong tungkol sa 3D, 2D, o pattern..." />
-        <button type="button" class="ask-btn" id="askBtn" onclick="sendInput()">ASK</button>
-      </div>
-    </div>
-
-    <div class="disclaimer-bar">
-      For statistical curiosity, pattern education, and entertainment purposes only.
-    </div>
-  </div>
-
-  <script>
-    var voiceOn = true;
-    var hypnoAudioOn = false;
-    var audioCtx = null;
-    var droneOsc1 = null;
-    var droneOsc2 = null;
-    var droneGain = null;
-
-    var liveData = {
-      d3: { "2pm": "9 - 4 - 2", "5pm": "5 - 5 - 9", "9pm": "9 - 7 - 6", date: "Latest" },
-      d2: { "2pm": "01 - 14", "5pm": "14 - 19", "9pm": "26 - 22", date: "Latest" }
-    };
-
-    async function loadAutomatedResults() {
-      var statusEl = document.getElementById('syncStatus');
+    function speakNow(text) {
       try {
+        if (!voiceOn || !window.speechSynthesis) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text.replace(/[^\w\s.,?!-]/g, ''));
+        u.rate = 1.02;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function appendMsg(text, who) {
+      var box = document.getElementById('chatBox'), div = document.createElement('div');
+      div.className = 'msg ' + who; div.textContent = text;
+      if (who === 'bot') {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'speak-mini'; b.textContent = '🔊 Pakinggan';
+        b.onclick = function() { speakNow(text); };
+        div.appendChild(document.createElement('br')); div.appendChild(b);
+        speakNow(text);
+      }
+      box.appendChild(div); box.scrollTop = box.scrollHeight;
+    }
+
+    function askLumiel(q) {
+      if (!q) return;
+      appendMsg(q, 'user'); triggerPatternInterrupt();
+      var lower = q.toLowerCase(), stats = analyzeLiveNumbers(), reply = "";
+      if (lower.indexOf('compare') !== -1 || lower.indexOf('2pm') !== -1 || lower.indexOf('9pm') !== -1) {
+        reply = "Napansin mo ba ang pagkakaiba? Sa 2PM lumabas ang (" + liveData.d3["2pm"] + "), pero pagdating sa 9PM naging (" + liveData.d3["9pm"] + "). Sa 2D naman, mula (" + liveData.d2["2pm"] + ") umakyat sa (" + liveData.d2["9pm"] + "). Sa totoong probability, bawat draw ay independent—ang utak lang natin ang naghahanap ng symmetry.";
+      } else if (lower.indexOf('mystery') !== -1 || lower.indexOf('3d') !== -1 || lower.indexOf('digit') !== -1) {
+        reply = "May nakatagong pattern sa board ngayon: ang numerong " + stats.topDigit + " ay lumitaw nang " + stats.topFreq + " beses sa 3D cycle (" + liveData.d3["2pm"] + " | " + liveData.d3["5pm"] + " | " + liveData.d3["9pm"] + "). Ang tawag dito sa psychology ay Frequency Illusion.";
+      } else if (lower.indexOf('myth') !== -1 || lower.indexOf('payo') !== -1 || lower.indexOf('hot') !== -1) {
+        reply = "Myth vs. Reality: Maraming naniniwala sa Gambler's Fallacy—na kapag matagal nang hindi lumalabas ang isang numero, sigurado na itong lalabas susunod. Ang katotohanan: walang memorya ang bola sa machine. Gamitin ang pattern bilang gabay sa obserbasyon, hindi garantiya.";
+      } else {
+        reply = "Naka-sync ako sa live board: 3D 9PM ay (" + liveData.d3["9pm"] + ") at 2D 9PM ay (" + liveData.d2["9pm"] + "). Ang dominant digit ngayon ay " + stats.topDigit + ". Pumili ng tanong sa ibaba para i-compare ang draws.";
+      }
+      setTimeout(function() { appendMsg(reply, 'bot'); }, 250);
+    }
+
+    function sendInput() {
+      var inp = document.getElementById('userInput'), val = inp.value.trim();
+      if (!val) return;
+      inp.value = ''; askLumiel(val);
+    }
+
+    document.getElementById('userInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') sendInput(); });
+    document.getElementById('voiceBtn').onclick = function() {
+      voiceOn = !voiceOn;
+      this.textContent = voiceOn ? '🔊 Voice: ON' : '🔇 Voice: OFF';
+      this.classList.toggle('active', voiceOn);
+      if (!voiceOn && window.speechSynthesis) window.speechSynthesis.cancel();
+    };
+    document.getElementById('hypnoAudioBtn').onclick = toggleHypnoAudio;
+    setInterval(function() {
+      document.getElementById('phClock').textContent = new Date().toLocaleTimeString('en-PH', { timeZone: 'Asia/Manila' });
+    }, 1000);
+    loadAutomatedResults().then(function() {
+      appendMsg("Kumusta! Gumagana na ang live board, pattern interrupt, at Taglish voice. I-on ang Focus Audio sa itaas o pumili ng tanong sa ibaba.", "bot");
+    });
+  </script>
+</body>
+</html>
