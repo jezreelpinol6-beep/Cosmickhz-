@@ -2,6 +2,7 @@
 <html lang="tl">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>LUMIEL • Neon Oracle</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
@@ -13,7 +14,7 @@ h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-
 .sub{font-size:10px;color:#00ffcc;letter-spacing:1.5px;margin-bottom:14px;font-weight:700}
 .c{width:100%;max-width:410px;background:#130b2ed9;border:1.5px solid #ff00cc66;box-shadow:0 0 20px #7000ff44;border-radius:16px;padding:14px;margin-bottom:12px;backdrop-filter:blur(10px)}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#facc15}
-.b{padding:3px 10px;border-radius:20px;background:#00ffcc22;color:#00ffcc;border:1px solid #00ffcc;box-shadow:0 0 8px #00ffcc55}
+.b{padding:3px 10px;border-radius:20px;background:#00ffcc22;color:#00ffcc;border:1px solid #00ffcc;box-shadow:0 0 8px #00ffcc55;cursor:pointer}
 .b.x{background:#facc1522;color:#facc15;border-color:#facc15}
 .l{font-size:11px;color:#ff66d9;font-weight:800;margin:10px 0 6px;letter-spacing:1px}
 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -28,7 +29,7 @@ h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-
 <h1>👁️ LUMIEL</h1>
 <div class="sub">COSMICKHZ • AUTOMATED PATTERN ORACLE</div>
 <div class="c">
-  <div class="top"><span>⚡ LIVE DRAW BOARD</span><span id="s" class="b">SYNCING</span></div>
+  <div class="top"><span>⚡ LIVE DRAW BOARD</span><span id="s" class="b" onclick="load(1)">SYNCING...</span></div>
   <div class="l">3D LOTTO (SWERTRES)</div><div class="g" id="g3"></div>
   <div class="l">2D LOTTO (EZ2)</div><div class="g" id="g2"></div>
   <div class="l">STL (PARES • SWER2 • SWER3)</div><div class="g" id="gs"></div>
@@ -46,31 +47,38 @@ const FB={
 };
 function draw(d,ok){
   const s=document.getElementById("s");
-  s.textContent=ok?"● LIVE SYNC":"● CACHED";
+  s.textContent=ok?"● LIVE SYNC":"● CACHED ↻";
   s.className=ok?"b":"b x";
   const r=(i,a)=>document.getElementById(i).innerHTML=a.map((v,k)=>`<div class="x ${k===2?'h':''}"><div class="t">${v.t}</div><div class="n">${v.n}</div></div>`).join("");
   r("g3",d.d3);r("g2",d.d2);r("gs",d.st);
   const f={};[...d.d3,...d.st].map(v=>v.n).join("").replace(/\D/g,"").split("").forEach(c=>f[c]=(f[c]||0)+1);
-  let maxD="",maxC=0;for(const k in f)if(f[k]>maxC){maxC=f[k];maxD=k}
-  document.getElementById("ai").textContent=maxC>1?`Pattern Alert: Ang numerong "${maxD}" ay lumitaw nang ${maxC} beses sa 3D & STL cycle ngayon (Frequency Illusion).`:"Walang paulit-ulit na digit sa kasalukuyang cycle.";
+  let md="",mc=0;for(const k in f)if(f[k]>mc){mc=f[k];md=k}
+  document.getElementById("ai").textContent=mc>1?`Pattern Alert: Ang numerong "${md}" ay lumitaw nang ${mc} beses sa 3D & STL cycle ngayon (Frequency Illusion).`:"Walang paulit-ulit na digit sa kasalukuyang cycle.";
 }
 async function load(){
-  try{
-    const r=await fetch("https://rss2json.com");
-    const j=await r.json();
-    const txt=(j.items||[]).map(i=>i.title+" "+i.description).join(" ");
-    const g=re=>(txt.match(re)||[])||"--";
-    const s2=g(/3D[^0-9]*2\s*PM[^0-9]*(\d-\d-\d)/i),s5=g(/3D[^0-9]*5\s*PM[^0-9]*(\d-\d-\d)/i),s9=g(/3D[^0-9]*9\s*PM[^0-9]*(\d-\d-\d)/i);
-    const e2=g(/2D[^0-9]*2\s*PM[^0-9]*(\d{2}-\d{2})/i),e5=g(/2D[^0-9]*5\s*PM[^0-9]*(\d{2}-\d{2})/i),e9=g(/2D[^0-9]*9\s*PM[^0-9]*(\d{2}-\d{2})/i);
-    const sp=g(/Pares[^0-9]*(\d{2}-\d{2})/i),s2l=g(/Swer2[^0-9]*(\d{2}-\d{2})/i),s3l=g(/Swer3[^0-9]*(\d-\d-\d)/i);
-    if(s2!=="--"||s5!=="--"||s9!=="--"){
-      draw({
-        d3:[{t:"2PM",n:s2},{t:"5PM",n:s5},{t:"9PM",n:s9}],
-        d2:[{t:"2PM",n:e2},{t:"5PM",n:e5},{t:"9PM",n:e9}],
-        st:[{t:"PARES",n:sp},{t:"SWER2",n:s2l},{t:"SWER3",n:s3l}]
-      },1);return;
-    }
-  }catch{}
+  const feeds=[
+    "https://codetabs.com",
+    "https://allorigins.win"+encodeURIComponent("https://pcsodraw.com"),
+    "https://api.rss2json.com/v1/api.json?rss_url=https://pcsodraw.com"
+  ];
+  for(const u of feeds){
+    try{
+      const q=await fetch(u);
+      if(!q.ok)continue;
+      const txt=await q.text();
+      const g=re=>{const m=txt.match(re);return m?m.at(1):"--"};
+      const s2=g(/3D[^0-9]*2\s*PM[^0-9]*(\d-\d-\d)/i),s5=g(/3D[^0-9]*5\s*PM[^-0-9]*(\d-\d-\d)/i),s9=g(/3D[^0-9]*9\s*PM[^0-9]*(\d-\d-\d)/i);
+      const e2=g(/2D[^0-9]*2\s*PM[^0-9]*(\d{2}-\d{2})/i),e5=g(/2D[^0-9]*5\s*PM[^0-9]*(\d{2}-\d{2})/i),e9=g(/2D[^0-9]*9\s*PM[^0-9]*(\d{2}-\d{2})/i);
+      const sp=g(/Pares[^0-9]*(\d{2}-\d{2})/i),s2l=g(/Swer2[^0-9]*(\d{2}-\d{2})/i),s3l=g(/Swer3[^0-9]*(\d-\d-\d)/i);
+      if(s2!=="--"||s5!=="--"||s9!=="--"){
+        draw({
+          d3:[{t:"2PM",n:s2},{t:"5PM",n:s5},{t:"9PM",n:s9}],
+          d2:[{t:"2PM",n:e2},{t:"5PM",n:e5},{t:"9PM",n:e9}],
+          st:[{t:"PARES",n:sp},{t:"SWER2",n:s2l},{t:"SWER3",n:s3l}]
+        },1);return;
+      }
+    }catch{}
+  }
   draw(FB,0);
 }
 load();setInterval(load,3e5);
