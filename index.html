@@ -1,301 +1,131 @@
 <!DOCTYPE html>
 <html lang="tl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUMIEL — Cosmickhz Pattern & Perception Oracle</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body {
-      background: #070712;
-      color: #e6e6fa;
-      min-height: 100vh;
-      padding: 18px 14px 36px;
-      overflow-x: hidden;
-      position: relative;
-    }
-    .illusion-bg {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 150vmax;
-      height: 150vmax;
-      transform: translate(-50%, -50%);
-      background: repeating-conic-gradient(
-        from 0deg,
-        rgba(138, 43, 226, 0.12) 0deg 10deg,
-        rgba(10, 10, 25, 0.05) 10deg 20deg,
-        rgba(255, 215, 0, 0.08) 20deg 30deg,
-        rgba(10, 10, 25, 0.05) 30deg 40deg
-      );
-      border-radius: 50%;
-      animation: slowHypnoSpin 45s linear infinite;
-      pointer-events: none;
-      z-index: 0;
-      transition: opacity 0.6s ease, filter 0.6s ease;
-    }
-    .illusion-bg.pulse { opacity: 0.35; filter: brightness(1.6); }
-    @keyframes slowHypnoSpin {
-      0% { transform: translate(-50%, -50%) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-    .container { max-width: 640px; margin: 0 auto; position: relative; z-index: 10; }
-    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 6px; }
-    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill-btn {
-      background: rgba(255, 215, 0, 0.12);
-      border: 1px solid rgba(255, 215, 0, 0.4);
-      color: #ffd700;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .pill-btn.active { background: linear-gradient(135deg, #ffd700, #ffb700); color: #0a0a1f; }
-    .header { text-align: center; margin-bottom: 16px; }
-    .angel-sigil {
-      width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%;
-      border: 2px solid rgba(255, 215, 0, 0.75);
-      background: radial-gradient(circle, rgba(255,215,0,0.2), rgba(18,18,48,0.8));
-      display: flex; align-items: center; justify-content: center; font-size: 28px;
-      box-shadow: 0 0 18px rgba(255, 215, 0, 0.3);
-    }
-    .header h1 { font-size: 22px; letter-spacing: 3px; color: #ffd700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
-    .header p { font-size: 11px; color: #a9a9d4; letter-spacing: 1px; margin-top: 4px; }
-    .card {
-      background: rgba(16, 16, 42, 0.88);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 215, 0, 0.28);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: #ffd700; text-transform: uppercase; }
-    .sub-label { font-size: 11px; color: #87cefa; margin: 8px 0 6px; font-weight: 600; }
-    .draw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
-    .draw-slot { background: rgba(10, 10, 30, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 10px 6px; text-align: center; }
-    .draw-slot.highlight-9pm { border-color: rgba(255, 215, 0, 0.7); background: rgba(255, 215, 0, 0.06); }
-    .draw-time { font-size: 10px; color: #a9a9d4; margin-bottom: 4px; }
-    .draw-number { font-size: 16px; font-weight: 800; color: #ffffff; letter-spacing: 1px; }
-    .draw-slot.highlight-9pm .draw-number { color: #ffd700; }
-    .chat-box { height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px; margin-bottom: 10px; }
-    .msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.48; }
-    .msg.bot { align-self: flex-start; background: rgba(255, 215, 0, 0.12); border: 1px solid rgba(255, 215, 0, 0.3); color: #f5f5ff; }
-    .msg.user { align-self: flex-end; background: rgba(135, 206, 250, 0.2); border: 1px solid rgba(135, 206, 250, 0.4); color: #ffffff; }
-    .speak-mini { display: inline-block; margin-top: 6px; background: rgba(255, 215, 0, 0.18); border: 1px solid rgba(255, 215, 0, 0.45); color: #ffd700; font-size: 11px; padding: 4px 9px; border-radius: 10px; cursor: pointer; }
-    .quick-prompts { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .chip { background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.35); color: #f0f0ff; padding: 6px 11px; border-radius: 16px; font-size: 11.5px; cursor: pointer; }
-    .input-row { display: flex; gap: 8px; }
-    .input-row input { flex: 1; background: #070718; border: 1px solid rgba(255, 215, 0, 0.45); border-radius: 12px; padding: 11px 14px; color: #fff; font-size: 14px; outline: none; }
-    .ask-btn { background: linear-gradient(135deg, #ffd700, #ffb700); border: none; border-radius: 12px; padding: 0 18px; font-size: 14px; font-weight: 800; color: #0a0a1f; cursor: pointer; min-width: 74px; }
-    .disclaimer-bar { text-align: center; font-size: 10.5px; color: #8888b0; margin-top: 8px; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMIEL — Cosmickhz Oracle</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#070712;color:#e6e6fa;min-height:100vh;padding:16px 12px 32px;overflow-x:hidden}
+.bg{position:fixed;top:50%;left:50%;width:150vmax;height:150vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(138,43,226,.12) 0 10deg,transparent 10deg 20deg,rgba(255,215,0,.08) 20deg 30deg,transparent 30deg 40deg);border-radius:50%;animation:spin 45s linear infinite;pointer-events:none;z-index:0;transition:.6s}
+.bg.pulse{opacity:.35;filter:brightness(1.6)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.box{max-width:600px;margin:0 auto;position:relative;z-index:10}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px;gap:6px}
+.btn{background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.4);color:#ffd700;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer}
+.btn.on{background:#ffd700;color:#0a0a1f}
+.hd{text-align:center;margin-bottom:14px}
+.eye{width:60px;height:60px;margin:0 auto 8px;border-radius:50%;border:2px solid #ffd700;background:radial-gradient(circle,rgba(255,215,0,.2),#121230);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 16px rgba(255,215,0,.3)}
+.hd h1{font-size:21px;letter-spacing:3px;color:#ffd700}
+.hd p{font-size:10.5px;color:#a9a9d4;letter-spacing:1px;margin-top:3px}
+.card{background:rgba(16,16,42,.9);border:1px solid rgba(255,215,0,.3);border-radius:14px;padding:14px;margin-bottom:12px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11.5px;font-weight:700;color:#ffd700;text-transform:uppercase}
+.lbl{font-size:11px;color:#87cefa;margin:6px 0 5px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:6px}
+.slot{background:rgba(10,10,30,.85);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:9px 5px;text-align:center}
+.slot.hi{border-color:rgba(255,215,0,.7);background:rgba(255,215,0,.07)}
+.tm{font-size:10px;color:#a9a9d4;margin-bottom:3px}
+.num{font-size:15px;font-weight:800;color:#fff}
+.slot.hi .num{color:#ffd700}
+.chat{height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px;margin-bottom:8px}
+.msg{max-width:86%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.45}
+.bot{align-self:flex-start;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3)}
+.usr{align-self:flex-end;background:rgba(135,206,250,.2);border:1px solid rgba(135,206,250,.4)}
+.spk{margin-top:5px;background:rgba(255,215,0,.2);border:1px solid rgba(255,215,0,.4);color:#ffd700;font-size:10.5px;padding:3px 8px;border-radius:8px;cursor:pointer}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.chip{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.35);color:#f0f0ff;padding:5px 10px;border-radius:14px;font-size:11px;cursor:pointer}
+.row{display:flex;gap:7px}
+.row input{flex:1;background:#070718;border:1px solid rgba(255,215,0,.45);border-radius:10px;padding:10px 12px;color:#fff;font-size:13.5px;outline:none}
+.ask{background:#ffd700;border:none;border-radius:10px;padding:0 16px;font-weight:800;color:#0a0a1f;cursor:pointer}
+.disc{text-align:center;font-size:10px;color:#8888b0}
+</style>
 </head>
 <body>
-  <div class="illusion-bg" id="illusionBg"></div>
-  <div class="container">
-    <div class="top-bar">
-      <div class="pill-group">
-        <button type="button" class="pill-btn active" id="voiceBtn">🔊 Voice: ON</button>
-        <button type="button" class="pill-btn" id="hypnoAudioBtn">🌀 Focus Audio: OFF</button>
-      </div>
-      <span id="phClock" style="font-size:12px; color:#ffd700; font-weight:600;">Loading PH Time...</span>
+<div class="bg" id="bg"></div>
+<div class="box">
+  <div class="top">
+    <div style="display:flex;gap:6px">
+      <button class="btn on" id="vBtn">🔊 Voice: ON</button>
+      <button class="btn" id="hBtn">🌀 Focus Audio: OFF</button>
     </div>
-    <div class="header">
-      <div class="angel-sigil">👁️</div>
-      <h1>LUMIEL</h1>
-      <p>COSMICKHZ • PATTERN MYSTERY &amp; PERCEPTION ORACLE</p>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <span>📡 Automated Draw Board</span>
-        <span id="syncStatus" style="font-size:10px; color:#87cefa;">Syncing...</span>
-      </div>
-      <div class="sub-label">3D LOTTO (SWERTRES) — <span id="date3d">Latest</span></div>
-      <div class="draw-grid">
-        <div class="draw-slot"><div class="draw-time">2:00 PM</div><div class="draw-number" id="s3d-2pm">-- - -- - --</div></div>
-        <div class="draw-slot"><div class="draw-time">5:00 PM</div><div class="draw-number" id="s3d-5pm">-- - -- - --</div></div>
-        <div class="draw-slot highlight-9pm"><div class="draw-time">9:00 PM</div><div class="draw-number" id="s3d-9pm">-- - -- - --</div></div>
-      </div>
-      <div class="sub-label">2D LOTTO (EZ2) — <span id="date2d">Latest</span></div>
-      <div class="draw-grid">
-        <div class="draw-slot"><div class="draw-time">2:00 PM</div><div class="draw-number" id="s2d-2pm">-- - --</div></div>
-        <div class="draw-slot"><div class="draw-time">5:00 PM</div><div class="draw-number" id="s2d-5pm">-- - --</div></div>
-        <div class="draw-slot highlight-9pm"><div class="draw-time">9:00 PM</div><div class="draw-number" id="s2d-9pm">-- - --</div></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <span>✨ Kausapin si Lumiel</span>
-        <span style="font-size:10px; color:#a9a9d4;">Myth vs. Pattern</span>
-      </div>
-      <div class="chat-box" id="chatBox"></div>
-      <div class="quick-prompts">
-        <button type="button" class="chip" onclick="askLumiel('Compare 2PM vs 9PM pattern sa 3D')">⚖️ 2PM vs 9PM Comparison</button>
-        <button type="button" class="chip" onclick="askLumiel('Anong mystery digit ang madalas lumabas?')">🔍 Hidden Digit Mystery</button>
-        <button type="button" class="chip" onclick="askLumiel('Myth vs Reality: Gumagana ba ang hot numbers?')">🧠 Bust the Myth</button>
-      </div>
-      <div class="input-row">
-        <input type="text" id="userInput" placeholder="Magtanong tungkol sa 3D, 2D, o pattern..." />
-        <button type="button" class="ask-btn" id="askBtn" onclick="sendInput()">ASK</button>
-      </div>
-    </div>
-    <div class="disclaimer-bar">For statistical curiosity, pattern education, and entertainment purposes only.</div>
+    <span id="clk" style="font-size:12px;color:#ffd700;font-weight:600">--:--:--</span>
   </div>
-  <script>
-    var voiceOn = true, hypnoAudioOn = false, audioCtx = null, droneOsc1 = null, droneOsc2 = null, droneGain = null;
-    var liveData = {
-      d3: { "2pm": "9 - 4 - 2", "5pm": "5 - 5 - 9", "9pm": "9 - 7 - 6", date: "Latest" },
-      d2: { "2pm": "01 - 14", "5pm": "14 - 19", "9pm": "26 - 22", date: "Latest" }
-    };
-
-    async function loadAutomatedResults() {
-      var statusEl = document.getElementById('syncStatus');
-      try {
-        var res = await fetch('results.json?t=' + Date.now());
-        if (!res.ok) throw new Error('No results.json');
-        var json = await res.json();
-        var draws = Array.isArray(json) ? json : (json.draws || json.results || []);
-        draws.forEach(function(item) {
-          var game = String(item.game || item.type || '').toLowerCase();
-          var time = String(item.session || item.time || '').toLowerCase();
-          var nums = Array.isArray(item.numbers) ? item.numbers.join(' - ') : String(item.numbers || '');
-          if (game.indexOf('3d') !== -1 || game.indexOf('swertres') !== -1) {
-            if (time.indexOf('2') !== -1) liveData.d3["2pm"] = nums;
-            if (time.indexOf('5') !== -1) liveData.d3["5pm"] = nums;
-            if (time.indexOf('9') !== -1) liveData.d3["9pm"] = nums;
-            if (item.date) liveData.d3.date = item.date;
-          }
-          if (game.indexOf('2d') !== -1 || game.indexOf('ez2') !== -1) {
-            if (time.indexOf('2') !== -1) liveData.d2["2pm"] = nums;
-            if (time.indexOf('5') !== -1) liveData.d2["5pm"] = nums;
-            if (time.indexOf('9') !== -1) liveData.d2["9pm"] = nums;
-            if (item.date) liveData.d2.date = item.date;
-          }
-        });
-        statusEl.textContent = "🟢 Live Synced";
-      } catch (err) {
-        statusEl.textContent = "🟡 Cached Board";
-      }
-      document.getElementById('s3d-2pm').textContent = liveData.d3["2pm"];
-      document.getElementById('s3d-5pm').textContent = liveData.d3["5pm"];
-      document.getElementById('s3d-9pm').textContent = liveData.d3["9pm"];
-      document.getElementById('date3d').textContent = liveData.d3.date;
-      document.getElementById('s2d-2pm').textContent = liveData.d2["2pm"];
-      document.getElementById('s2d-5pm').textContent = liveData.d2["5pm"];
-      document.getElementById('s2d-9pm').textContent = liveData.d2["9pm"];
-      document.getElementById('date2d').textContent = liveData.d2.date;
-    }
-
-    function toggleHypnoAudio() {
-      var btn = document.getElementById('hypnoAudioBtn');
-      if (!hypnoAudioOn) {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        droneOsc1 = audioCtx.createOscillator();
-        droneOsc2 = audioCtx.createOscillator();
-        droneGain = audioCtx.createGain();
-        droneOsc1.type = 'sine'; droneOsc2.type = 'sine';
-        droneOsc1.frequency.value = 140; droneOsc2.frequency.value = 154;
-        droneGain.gain.value = 0.035;
-        droneOsc1.connect(droneGain); droneOsc2.connect(droneGain); droneGain.connect(audioCtx.destination);
-        droneOsc1.start(); droneOsc2.start();
-        hypnoAudioOn = true; btn.textContent = "🌀 Focus Audio: ON"; btn.classList.add('active');
-      } else {
-        if (droneOsc1) { droneOsc1.stop(); droneOsc1.disconnect(); }
-        if (droneOsc2) { droneOsc2.stop(); droneOsc2.disconnect(); }
-        hypnoAudioOn = false; btn.textContent = "🌀 Focus Audio: OFF"; btn.classList.remove('active');
-      }
-    }
-
-    function triggerPatternInterrupt() {
-      var bg = document.getElementById('illusionBg');
-      bg.classList.add('pulse');
-      setTimeout(function() { bg.classList.remove('pulse'); }, 1400);
-      if (hypnoAudioOn && audioCtx) {
-        var chime = audioCtx.createOscillator(), chimeGain = audioCtx.createGain();
-        chime.type = 'triangle';
-        chime.frequency.setValueAtTime(528, audioCtx.currentTime);
-        chime.frequency.exponentialRampToValueAtTime(264, audioCtx.currentTime + 0.6);
-        chimeGain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        chimeGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
-        chime.connect(chimeGain); chimeGain.connect(audioCtx.destination);
-        chime.start(); chime.stop(audioCtx.currentTime + 0.6);
-      }
-    }
-
-    function analyzeLiveNumbers() {
-      var all3d = (liveData.d3["2pm"] + " " + liveData.d3["5pm"] + " " + liveData.d3["9pm"]).match(/\d/g) || [];
-      var counts = {}, topDigit = "9", topFreq = 0;
-      for (var i = 0; i < all3d.length; i++) {
-        var d = all3d[i];
-        counts[d] = (counts[d] || 0) + 1;
-        if (counts[d] > topFreq) { topFreq = counts[d]; topDigit = d; }
-      }
-      return { topDigit: topDigit, topFreq: topFreq || 2 };
-    }
-
-    function speakNow(text) {
-      try {
-        if (!voiceOn || !window.speechSynthesis) return;
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text.replace(/[^\w\s.,?!-]/g, ''));
-        u.rate = 1.02;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
-    }
-
-    function appendMsg(text, who) {
-      var box = document.getElementById('chatBox'), div = document.createElement('div');
-      div.className = 'msg ' + who; div.textContent = text;
-      if (who === 'bot') {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'speak-mini'; b.textContent = '🔊 Pakinggan';
-        b.onclick = function() { speakNow(text); };
-        div.appendChild(document.createElement('br')); div.appendChild(b);
-        speakNow(text);
-      }
-      box.appendChild(div); box.scrollTop = box.scrollHeight;
-    }
-
-    function askLumiel(q) {
-      if (!q) return;
-      appendMsg(q, 'user'); triggerPatternInterrupt();
-      var lower = q.toLowerCase(), stats = analyzeLiveNumbers(), reply = "";
-      if (lower.indexOf('compare') !== -1 || lower.indexOf('2pm') !== -1 || lower.indexOf('9pm') !== -1) {
-        reply = "Napansin mo ba ang pagkakaiba? Sa 2PM lumabas ang (" + liveData.d3["2pm"] + "), pero pagdating sa 9PM naging (" + liveData.d3["9pm"] + "). Sa 2D naman, mula (" + liveData.d2["2pm"] + ") umakyat sa (" + liveData.d2["9pm"] + "). Sa totoong probability, bawat draw ay independent—ang utak lang natin ang naghahanap ng symmetry.";
-      } else if (lower.indexOf('mystery') !== -1 || lower.indexOf('3d') !== -1 || lower.indexOf('digit') !== -1) {
-        reply = "May nakatagong pattern sa board ngayon: ang numerong " + stats.topDigit + " ay lumitaw nang " + stats.topFreq + " beses sa 3D cycle (" + liveData.d3["2pm"] + " | " + liveData.d3["5pm"] + " | " + liveData.d3["9pm"] + "). Ang tawag dito sa psychology ay Frequency Illusion.";
-      } else if (lower.indexOf('myth') !== -1 || lower.indexOf('payo') !== -1 || lower.indexOf('hot') !== -1) {
-        reply = "Myth vs. Reality: Maraming naniniwala sa Gambler's Fallacy—na kapag matagal nang hindi lumalabas ang isang numero, sigurado na itong lalabas susunod. Ang katotohanan: walang memorya ang bola sa machine. Gamitin ang pattern bilang gabay sa obserbasyon, hindi garantiya.";
-      } else {
-        reply = "Naka-sync ako sa live board: 3D 9PM ay (" + liveData.d3["9pm"] + ") at 2D 9PM ay (" + liveData.d2["9pm"] + "). Ang dominant digit ngayon ay " + stats.topDigit + ". Pumili ng tanong sa ibaba para i-compare ang draws.";
-      }
-      setTimeout(function() { appendMsg(reply, 'bot'); }, 250);
-    }
-
-    function sendInput() {
-      var inp = document.getElementById('userInput'), val = inp.value.trim();
-      if (!val) return;
-      inp.value = ''; askLumiel(val);
-    }
-
-    document.getElementById('userInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') sendInput(); });
-    document.getElementById('voiceBtn').onclick = function() {
-      voiceOn = !voiceOn;
-      this.textContent = voiceOn ? '🔊 Voice: ON' : '🔇 Voice: OFF';
-      this.classList.toggle('active', voiceOn);
-      if (!voiceOn && window.speechSynthesis) window.speechSynthesis.cancel();
-    };
-    document.getElementById('hypnoAudioBtn').onclick = toggleHypnoAudio;
-    setInterval(function() {
-      document.getElementById('phClock').textContent = new Date().toLocaleTimeString('en-PH', { timeZone: 'Asia/Manila' });
-    }, 1000);
-    loadAutomatedResults().then(function() {
-      appendMsg("Kumusta! Gumagana na ang live board, pattern interrupt, at Taglish voice. I-on ang Focus Audio sa itaas o pumili ng tanong sa ibaba.", "bot");
-    });
-  </script>
+  <div class="hd"><div class="eye">👁️</div><h1>LUMIEL</h1><p>COSMICKHZ • PATTERN MYSTERY &amp; PERCEPTION ORACLE</p></div>
+  <div class="card">
+    <div class="ch"><span>📡 Automated Draw Board</span><span id="st" style="font-size:10px;color:#87cefa">Syncing...</span></div>
+    <div class="lbl">3D SWERTRES — <span id="dt3">Latest</span></div>
+    <div class="grid">
+      <div class="slot"><div class="tm">2:00 PM</div><div class="num" id="a2">--</div></div>
+      <div class="slot"><div class="tm">5:00 PM</div><div class="num" id="a5">--</div></div>
+      <div class="slot hi"><div class="tm">9:00 PM</div><div class="num" id="a9">--</div></div>
+    </div>
+    <div class="lbl">2D EZ2 — <span id="dt2">Latest</span></div>
+    <div class="grid">
+      <div class="slot"><div class="tm">2:00 PM</div><div class="num" id="b2">--</div></div>
+      <div class="slot"><div class="tm">5:00 PM</div><div class="num" id="b5">--</div></div>
+      <div class="slot hi"><div class="tm">9:00 PM</div><div class="num" id="b9">--</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><span>✨ Kausapin si Lumiel</span><span style="font-size:10px;color:#a9a9d4">Myth vs. Pattern</span></div>
+    <div class="chat" id="cb"></div>
+    <div class="chips">
+      <button class="chip" onclick="ask('Compare 2PM vs 9PM')">⚖️ 2PM vs 9PM</button>
+      <button class="chip" onclick="ask('Mystery digit')">🔍 Hidden Digit</button>
+      <button class="chip" onclick="ask('Bust myth')">🧠 Bust Myth</button>
+    </div>
+    <div class="row"><input id="in" placeholder="Magtanong kay Lumiel..."><button class="ask" onclick="send()">ASK</button></div>
+  </div>
+  <div class="disc">For statistical curiosity, pattern education, and entertainment purposes only.</div>
+</div>
+<script>
+var vOn=1,hOn=0,ctx,o1,o2,gn,D={a2:"9 - 4 - 2",a5:"5 - 5 - 9",a9:"9 - 7 - 6",b2:"01 - 14",b5:"14 - 19",b9:"26 - 22",dt:"Latest"};
+async function load(){
+  var st=document.getElementById('st');
+  try{
+    var r=await fetch('results.json?t='+Date.now());if(!r.ok)throw 0;var j=await r.json();
+    if(j.d3_2pm)D.a2=j.d3_2pm;if(j.d3_5pm)D.a5=j.d3_5pm;if(j.d3_9pm)D.a9=j.d3_9pm;
+    if(j.ez2_2pm)D.b2=j.ez2_2pm;if(j.ez2_5pm)D.b5=j.ez2_5pm;if(j.ez2_9pm)D.b9=j.ez2_9pm;
+    if(j.updated)D.dt=j.updated;
+    st.textContent="🟢 Live Synced ("+D.dt+")";
+  }catch(e){st.textContent="🟡 Cached Board"}
+  ['a2','a5','a9','b2','b5','b9'].forEach(k=>document.getElementById(k).textContent=D[k]);
+  document.getElementById('dt3').textContent=D.dt;document.getElementById('dt2').textContent=D.dt;
+}
+function toggleH(){
+  var b=document.getElementById('hBtn');
+  if(!hOn){
+    if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state=='suspended')ctx.resume();
+    o1=ctx.createOscillator();o2=ctx.createOscillator();gn=ctx.createGain();
+    o1.frequency.value=140;o2.frequency.value=154;gn.gain.value=.035;
+    o1.connect(gn);o2.connect(gn);gn.connect(ctx.destination);o1.start();o2.start();
+    hOn=1;b.textContent="🌀 Focus Audio: ON";b.classList.add('on');
+  }else{o1.stop();o2.stop();hOn=0;b.textContent="🌀 Focus Audio: OFF";b.classList.remove('on')}
+}
+function pulse(){
+  var g=document.getElementById('bg');g.classList.add('pulse');setTimeout(()=>g.classList.remove('pulse'),1200);
+  if(hOn&&ctx){var c=ctx.createOscillator(),cg=ctx.createGain();c.type='triangle';c.frequency.setValueAtTime(528,ctx.currentTime);cg.gain.setValueAtTime(.05,ctx.currentTime);cg.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);c.connect(cg);cg.connect(ctx.destination);c.start();c.stop(ctx.currentTime+.5)}
+}
+function spk(t){try{if(!vOn||!speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/[^\w\s.,?!-]/g,''));u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
+function add(t,w){
+  var cb=document.getElementById('cb'),d=document.createElement('div');d.className='msg '+w;d.textContent=t;
+  if(w=='bot'){var b=document.createElement('button');b.className='spk';b.textContent='🔊 Pakinggan';b.onclick=()=>spk(t);d.appendChild(document.createElement('br'));d.appendChild(b);spk(t)}
+  cb.appendChild(d);cb.scrollTop=cb.scrollHeight;
+}
+function ask(q){
+  if(!q)return;add(q,'usr');pulse();var l=q.toLowerCase(),r="";
+  var m=(D.a2+D.a5+D.a9).match(/\d/g)||['9'],c={},top='9',f=0;m.forEach(x=>{c[x]=(c[x]||0)+1;if(c[x]>f){f=c[x];top=x}});
+  if(l.includes('compare')||l.includes('2pm'))r="Sa 2PM lumabas ang ("+D.a2+"), pero sa 9PM naging ("+D.a9+"). Sa 2D naman ("+D.b2+") naging ("+D.b9+"). Bawat draw ay independent sa probability—utak natin ang naghahanap ng symmetry.";
+  else if(l.includes('mystery')||l.includes('digit'))r="Hidden pattern: ang digit "+top+" ay lumitaw nang "+f+" beses sa 3D cycle ("+D.a2+" | "+D.a5+" | "+D.a9+"). Tinatawag itong Frequency Illusion sa psychology.";
+  else if(l.includes('myth'))r="Myth vs Reality: Ang Gambler's Fallacy ay pag-aakalang 'due' na ang isang numero dahil matagal nang hindi lumalabas. Walang memorya ang bola sa machine—gamitin ang pattern sa obserbasyon, hindi garantiya.";
+  else r="Live synced sa ("+D.dt+"): 3D 9PM ay ("+D.a9+") at 2D 9PM ay ("+D.b9+"). Dominant digit ngayon ay "+top+".";
+  setTimeout(()=>add(r,'bot'),200);
+}
+function send(){var i=document.getElementById('in'),v=i.value.trim();if(v){i.value='';ask(v)}}
+document.getElementById('in').onkeydown=e=>{if(e.key=='Enter')send()};
+document.getElementById('vBtn').onclick=function(){vOn=!vOn;this.textContent=vOn?'🔊 Voice: ON':'🔇 Voice: OFF';this.classList.toggle('on',vOn);if(!vOn&&speechSynthesis)speechSynthesis.cancel()};
+document.getElementById('hBtn').onclick=toggleH;
+setInterval(()=>document.getElementById('clk').textContent=new Date().toLocaleTimeString('en-PH',{timeZone:'Asia/Manila'}),1000);
+load().then(()=>add("Kumusta! Naka-live sync na ang draw board, focus audio, at Taglish voice. Pumili ng tanong sa ibaba.","bot"));
+</script>
 </body>
 </html>
