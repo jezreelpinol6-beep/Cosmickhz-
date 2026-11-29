@@ -1,131 +1,82 @@
 <!DOCTYPE html>
 <html lang="tl">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LUMIEL — Cosmickhz Oracle</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMIEL • Neon Oracle</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#070712;color:#e6e6fa;min-height:100vh;padding:16px 12px 32px;overflow-x:hidden}
-.bg{position:fixed;top:50%;left:50%;width:150vmax;height:150vmax;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(138,43,226,.12) 0 10deg,transparent 10deg 20deg,rgba(255,215,0,.08) 20deg 30deg,transparent 30deg 40deg);border-radius:50%;animation:spin 45s linear infinite;pointer-events:none;z-index:0;transition:.6s}
-.bg.pulse{opacity:.35;filter:brightness(1.6)}
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.box{max-width:600px;margin:0 auto;position:relative;z-index:10}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px;gap:6px}
-.btn{background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.4);color:#ffd700;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer}
-.btn.on{background:#ffd700;color:#0a0a1f}
-.hd{text-align:center;margin-bottom:14px}
-.eye{width:60px;height:60px;margin:0 auto 8px;border-radius:50%;border:2px solid #ffd700;background:radial-gradient(circle,rgba(255,215,0,.2),#121230);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 16px rgba(255,215,0,.3)}
-.hd h1{font-size:21px;letter-spacing:3px;color:#ffd700}
-.hd p{font-size:10.5px;color:#a9a9d4;letter-spacing:1px;margin-top:3px}
-.card{background:rgba(16,16,42,.9);border:1px solid rgba(255,215,0,.3);border-radius:14px;padding:14px;margin-bottom:12px}
-.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11.5px;font-weight:700;color:#ffd700;text-transform:uppercase}
-.lbl{font-size:11px;color:#87cefa;margin:6px 0 5px;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:6px}
-.slot{background:rgba(10,10,30,.85);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:9px 5px;text-align:center}
-.slot.hi{border-color:rgba(255,215,0,.7);background:rgba(255,215,0,.07)}
-.tm{font-size:10px;color:#a9a9d4;margin-bottom:3px}
-.num{font-size:15px;font-weight:800;color:#fff}
-.slot.hi .num{color:#ffd700}
-.chat{height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px;margin-bottom:8px}
-.msg{max-width:86%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.45}
-.bot{align-self:flex-start;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3)}
-.usr{align-self:flex-end;background:rgba(135,206,250,.2);border:1px solid rgba(135,206,250,.4)}
-.spk{margin-top:5px;background:rgba(255,215,0,.2);border:1px solid rgba(255,215,0,.4);color:#ffd700;font-size:10.5px;padding:3px 8px;border-radius:8px;cursor:pointer}
-.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
-.chip{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.35);color:#f0f0ff;padding:5px 10px;border-radius:14px;font-size:11px;cursor:pointer}
-.row{display:flex;gap:7px}
-.row input{flex:1;background:#070718;border:1px solid rgba(255,215,0,.45);border-radius:10px;padding:10px 12px;color:#fff;font-size:13.5px;outline:none}
-.ask{background:#ffd700;border:none;border-radius:10px;padding:0 16px;font-weight:800;color:#0a0a1f;cursor:pointer}
-.disc{text-align:center;font-size:10px;color:#8888b0}
+body{background:#090418;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px;overflow-x:hidden}
+.bg{position:fixed;inset:-60%;background:repeating-conic-gradient(#ff00cc55 0 12deg,#00ffcc55 12deg 24deg,#7000ff66 24deg 36deg);animation:s 18s linear infinite;z-index:-2}
+.ov{position:fixed;inset:0;background:radial-gradient(circle,transparent 20%,#090418ee 85%);z-index:-1}
+@keyframes s{to{transform:rotate(360deg)}}
+h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:5px;font-size:26px;font-weight:900;filter:drop-shadow(0 0 10px #ff00cc88)}
+.sub{font-size:10px;color:#00ffcc;letter-spacing:1.5px;margin-bottom:14px;font-weight:700}
+.c{width:100%;max-width:410px;background:#130b2ed9;border:1.5px solid #ff00cc66;box-shadow:0 0 20px #7000ff44;border-radius:16px;padding:14px;margin-bottom:12px;backdrop-filter:blur(10px)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#facc15}
+.b{padding:3px 10px;border-radius:20px;background:#00ffcc22;color:#00ffcc;border:1px solid #00ffcc;box-shadow:0 0 8px #00ffcc55}
+.b.x{background:#facc1522;color:#facc15;border-color:#facc15;box-shadow:0 0 8px #facc1555}
+.l{font-size:11px;color:#ff66d9;font-weight:800;margin:10px 0 6px;letter-spacing:1px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.x{background:linear-gradient(145deg,#21134d,#12092b);border:1px solid #00ffcc44;border-radius:10px;padding:8px 4px;text-align:center}
+.x.h{border:1.5px solid #facc15;box-shadow:0 0 12px #facc1566;background:linear-gradient(145deg,#331c5c,#190c38)}
+.t{font-size:9px;color:#a5b4fc;font-weight:700}
+.n{font-size:15px;font-weight:900;color:#fff;text-shadow:0 0 8px #00ffcc88;margin-top:2px}
+.x.h .n{color:#facc15;text-shadow:0 0 10px #facc15aa}
+.nt{font-size:10px;color:#c4b5fd;text-align:center;opacity:.8}
 </style>
-</head>
-<body>
-<div class="bg" id="bg"></div>
-<div class="box">
-  <div class="top">
-    <div style="display:flex;gap:6px">
-      <button class="btn on" id="vBtn">🔊 Voice: ON</button>
-      <button class="btn" id="hBtn">🌀 Focus Audio: OFF</button>
-    </div>
-    <span id="clk" style="font-size:12px;color:#ffd700;font-weight:600">--:--:--</span>
-  </div>
-  <div class="hd"><div class="eye">👁️</div><h1>LUMIEL</h1><p>COSMICKHZ • PATTERN MYSTERY &amp; PERCEPTION ORACLE</p></div>
-  <div class="card">
-    <div class="ch"><span>📡 Automated Draw Board</span><span id="st" style="font-size:10px;color:#87cefa">Syncing...</span></div>
-    <div class="lbl">3D SWERTRES — <span id="dt3">Latest</span></div>
-    <div class="grid">
-      <div class="slot"><div class="tm">2:00 PM</div><div class="num" id="a2">--</div></div>
-      <div class="slot"><div class="tm">5:00 PM</div><div class="num" id="a5">--</div></div>
-      <div class="slot hi"><div class="tm">9:00 PM</div><div class="num" id="a9">--</div></div>
-    </div>
-    <div class="lbl">2D EZ2 — <span id="dt2">Latest</span></div>
-    <div class="grid">
-      <div class="slot"><div class="tm">2:00 PM</div><div class="num" id="b2">--</div></div>
-      <div class="slot"><div class="tm">5:00 PM</div><div class="num" id="b5">--</div></div>
-      <div class="slot hi"><div class="tm">9:00 PM</div><div class="num" id="b9">--</div></div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="ch"><span>✨ Kausapin si Lumiel</span><span style="font-size:10px;color:#a9a9d4">Myth vs. Pattern</span></div>
-    <div class="chat" id="cb"></div>
-    <div class="chips">
-      <button class="chip" onclick="ask('Compare 2PM vs 9PM')">⚖️ 2PM vs 9PM</button>
-      <button class="chip" onclick="ask('Mystery digit')">🔍 Hidden Digit</button>
-      <button class="chip" onclick="ask('Bust myth')">🧠 Bust Myth</button>
-    </div>
-    <div class="row"><input id="in" placeholder="Magtanong kay Lumiel..."><button class="ask" onclick="send()">ASK</button></div>
-  </div>
-  <div class="disc">For statistical curiosity, pattern education, and entertainment purposes only.</div>
+<div class="bg"></div><div class="ov"></div>
+<h1>👁️ LUMIEL</h1>
+<div class="sub">COSMICKHZ • AUTOMATED PATTERN ORACLE</div>
+<div class="c">
+  <div class="top"><span>⚡ LIVE DRAW BOARD</span><span id="s" class="b">SYNCING</span></div>
+  <div class="l">3D LOTTO (SWERTRES)</div><div class="g" id="g3"></div>
+  <div class="l">2D LOTTO (EZ2)</div><div class="g" id="g2"></div>
+  <div class="l">STL (PARES • SWER2 • SWER3)</div><div class="g" id="gs"></div>
 </div>
+<div class="c" style="border-color:#00ffcc66">
+  <div style="font-size:11px;color:#00ffcc;font-weight:800;margin-bottom:4px">🧠 FREQUENCY ILLUSION SCANNER</div>
+  <div id="ai" style="font-size:12px;line-height:1.5;color:#f3e8ff"></div>
+</div>
+<div class="nt">For statistical curiosity, pattern education & entertainment only.</div>
 <script>
-var vOn=1,hOn=0,ctx,o1,o2,gn,D={a2:"9 - 4 - 2",a5:"5 - 5 - 9",a9:"9 - 7 - 6",b2:"01 - 14",b5:"14 - 19",b9:"26 - 22",dt:"Latest"};
+const FB={
+  d3:[{t:"2PM",n:"9-4-2"},{t:"5PM",n:"5-5-9"},{t:"9PM",n:"9-7-6"}],
+  d2:[{t:"2PM",n:"01-14"},{t:"5PM",n:"14-19"},{t:"9PM",n:"26-22"}],
+  st:[{t:"PARES",n:"12-34"},{t:"SWER2",n:"08-21"},{t:"SWER3",n:"4-1-8"}]
+};
+function draw(d,ok){
+  const s=document.getElementById("s");
+  s.textContent=ok?"● LIVE SYNC":"● CACHED";
+  s.className=ok?"b":"b x";
+  const r=(i,a)=>document.getElementById(i).innerHTML=a.map((v,k)=>`<div class="x ${k===2?'h':''}"><div class="t">${v.t}</div><div class="n">${v.n}</div></div>`).join("");
+  r("g3",d.d3);r("g2",d.d2);r("gs",d.st);
+  const f={};[...d.d3,...d.st].map(v=>v.n).join("").replace(/\D/g,"").split("").forEach(c=>f[c]=(f[c]||0)+1);
+  const p=Object.entries(f).sort((a,b)=>b-a);
+  document.getElementById("ai").textContent=p?`Pattern Alert: Ang numerong "${p}" ay lumitaw nang ${p} beses sa 3D & STL cycle ngayon (Frequency Illusion).`:"Walang paulit-ulit na digit.";
+}
 async function load(){
-  var st=document.getElementById('st');
-  try{
-    var r=await fetch('results.json?t='+Date.now());if(!r.ok)throw 0;var j=await r.json();
-    if(j.d3_2pm)D.a2=j.d3_2pm;if(j.d3_5pm)D.a5=j.d3_5pm;if(j.d3_9pm)D.a9=j.d3_9pm;
-    if(j.ez2_2pm)D.b2=j.ez2_2pm;if(j.ez2_5pm)D.b5=j.ez2_5pm;if(j.ez2_9pm)D.b9=j.ez2_9pm;
-    if(j.updated)D.dt=j.updated;
-    st.textContent="🟢 Live Synced ("+D.dt+")";
-  }catch(e){st.textContent="🟡 Cached Board"}
-  ['a2','a5','a9','b2','b5','b9'].forEach(k=>document.getElementById(k).textContent=D[k]);
-  document.getElementById('dt3').textContent=D.dt;document.getElementById('dt2').textContent=D.dt;
+  for(const u of["data.json?t="+Date.now(),"https://vercel.app","https://github.io"]){
+    try{
+      const q=await fetch(u,{cache:"no-store"});
+      if(!q.ok)continue;
+      const j=await q.json(),l=Array.isArray(j)?j:(j.items||j.data||j.results||[]),
+      f=(g,t)=>l.find(x=>new RegExp(g,"i").test(x.game||x.name||"")&&(!t||new RegExp(t,"i").test(x.time||x.draw||x.game||""))),
+      m=x=>{const v=x&&(x.num||x.combination||x.numbers||x.result);return v?(Array.isArray(v)?v.join("-"):String(v).replace(/,/g,"-")):"--"},
+      s2=f("3D|Swertres","2PM|2:00"),s5=f("3D|Swertres","5PM|5:00"),s9=f("3D|Swertres","9PM|9:00"),
+      e2=f("2D|EZ2","2PM|2:00"),e5=f("2D|EZ2","5PM|5:00"),e9=f("2D|EZ2","9PM|9:00"),
+      sp=f("STL.*Pares|Pares",""),s2l=f("STL.*Swer2|Swer2",""),s3l=f("STL.*Swer3|Swer3","");
+      if(s2||s5||s9||sp){
+        draw({
+          d3:[{t:"2PM",n:m(s2)},{t:"5PM",n:m(s5)},{t:"9PM",n:m(s9)}],
+          d2:[{t:"2PM",n:m(e2)},{t:"5PM",n:m(e5)},{t:"9PM",n:m(e9)}],
+          st:[{t:"PARES",n:m(sp)},{t:"SWER2",n:m(s2l)},{t:"SWER3",n:m(s3l)}]
+        },1);
+        return;
+      }
+    }catch{}
+  }
+  draw(FB,0);
 }
-function toggleH(){
-  var b=document.getElementById('hBtn');
-  if(!hOn){
-    if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state=='suspended')ctx.resume();
-    o1=ctx.createOscillator();o2=ctx.createOscillator();gn=ctx.createGain();
-    o1.frequency.value=140;o2.frequency.value=154;gn.gain.value=.035;
-    o1.connect(gn);o2.connect(gn);gn.connect(ctx.destination);o1.start();o2.start();
-    hOn=1;b.textContent="🌀 Focus Audio: ON";b.classList.add('on');
-  }else{o1.stop();o2.stop();hOn=0;b.textContent="🌀 Focus Audio: OFF";b.classList.remove('on')}
-}
-function pulse(){
-  var g=document.getElementById('bg');g.classList.add('pulse');setTimeout(()=>g.classList.remove('pulse'),1200);
-  if(hOn&&ctx){var c=ctx.createOscillator(),cg=ctx.createGain();c.type='triangle';c.frequency.setValueAtTime(528,ctx.currentTime);cg.gain.setValueAtTime(.05,ctx.currentTime);cg.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);c.connect(cg);cg.connect(ctx.destination);c.start();c.stop(ctx.currentTime+.5)}
-}
-function spk(t){try{if(!vOn||!speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/[^\w\s.,?!-]/g,''));u.rate=1.02;speechSynthesis.speak(u)}catch(e){}}
-function add(t,w){
-  var cb=document.getElementById('cb'),d=document.createElement('div');d.className='msg '+w;d.textContent=t;
-  if(w=='bot'){var b=document.createElement('button');b.className='spk';b.textContent='🔊 Pakinggan';b.onclick=()=>spk(t);d.appendChild(document.createElement('br'));d.appendChild(b);spk(t)}
-  cb.appendChild(d);cb.scrollTop=cb.scrollHeight;
-}
-function ask(q){
-  if(!q)return;add(q,'usr');pulse();var l=q.toLowerCase(),r="";
-  var m=(D.a2+D.a5+D.a9).match(/\d/g)||['9'],c={},top='9',f=0;m.forEach(x=>{c[x]=(c[x]||0)+1;if(c[x]>f){f=c[x];top=x}});
-  if(l.includes('compare')||l.includes('2pm'))r="Sa 2PM lumabas ang ("+D.a2+"), pero sa 9PM naging ("+D.a9+"). Sa 2D naman ("+D.b2+") naging ("+D.b9+"). Bawat draw ay independent sa probability—utak natin ang naghahanap ng symmetry.";
-  else if(l.includes('mystery')||l.includes('digit'))r="Hidden pattern: ang digit "+top+" ay lumitaw nang "+f+" beses sa 3D cycle ("+D.a2+" | "+D.a5+" | "+D.a9+"). Tinatawag itong Frequency Illusion sa psychology.";
-  else if(l.includes('myth'))r="Myth vs Reality: Ang Gambler's Fallacy ay pag-aakalang 'due' na ang isang numero dahil matagal nang hindi lumalabas. Walang memorya ang bola sa machine—gamitin ang pattern sa obserbasyon, hindi garantiya.";
-  else r="Live synced sa ("+D.dt+"): 3D 9PM ay ("+D.a9+") at 2D 9PM ay ("+D.b9+"). Dominant digit ngayon ay "+top+".";
-  setTimeout(()=>add(r,'bot'),200);
-}
-function send(){var i=document.getElementById('in'),v=i.value.trim();if(v){i.value='';ask(v)}}
-document.getElementById('in').onkeydown=e=>{if(e.key=='Enter')send()};
-document.getElementById('vBtn').onclick=function(){vOn=!vOn;this.textContent=vOn?'🔊 Voice: ON':'🔇 Voice: OFF';this.classList.toggle('on',vOn);if(!vOn&&speechSynthesis)speechSynthesis.cancel()};
-document.getElementById('hBtn').onclick=toggleH;
-setInterval(()=>document.getElementById('clk').textContent=new Date().toLocaleTimeString('en-PH',{timeZone:'Asia/Manila'}),1000);
-load().then(()=>add("Kumusta! Naka-live sync na ang draw board, focus audio, at Taglish voice. Pumili ng tanong sa ibaba.","bot"));
+load();setInterval(load,3e5);
 </script>
-</body>
 </html>
