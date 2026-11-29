@@ -1,0 +1,19 @@
+name: Auto Sync Lotto API
+on:
+  schedule:
+    - cron: '35 6,9,13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -s "https://pcsolotto.org" -o results.json
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@://github.com"
+          git add results.json
+          git commit -m "Sync latest lotto results" || exit 0
+          git push
