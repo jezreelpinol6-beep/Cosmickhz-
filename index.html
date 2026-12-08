@@ -1,133 +1,59 @@
-<!DOCTYPE html>
-<html lang="tl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>LUMIEL · Neon Oracle</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#090418;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px;overflow-x:hidden}
-.bg{position:fixed;inset:-50%;background:repeating-conic-gradient(#ff00cc55 0 12deg,#00ffcc55 12deg 24deg,#7000ff66 24deg 36deg);animation:spin 25s linear infinite;z-index:-2}
-.ov{position:fixed;inset:0;background:radial-gradient(circle,transparent 20%,#090418ee 85%);z-index:-1}
-@keyframes spin{to{transform:rotate(360deg)}}
-h1{background:linear-gradient(90deg,#facc15,#ff00cc,#00ffcc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:28px;font-weight:900;letter-spacing:3px}
-.sub{font-size:10px;color:#00ffcc;letter-spacing:1.5px;margin-bottom:14px;font-weight:700;text-align:center}
-.c{width:100%;max-width:410px;background:#130b2ed9;border:1.5px solid #ff00cc66;box-shadow:0 0 20px #7000ff44;border-radius:16px;padding:14px;margin-bottom:12px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#facc15}
-.b{padding:3px 10px;border-radius:20px;background:#00ffcc22;color:#00ffcc;border:1px solid #00ffcc;box-shadow:0 0 8px #00ffcc44;cursor:pointer}
-.b.x{background:#facc1522;color:#facc15;border-color:#facc15}
-.l{font-size:11px;color:#ff66d9;font-weight:800;margin:10px 0 6px;letter-spacing:1px}
-.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.x{background:linear-gradient(145deg,#21134d,#12092b);border:1px solid #00ffcc44;border-radius:10px;padding:8px 4px;text-align:center}
-.x.h{border:1.5px solid #facc15;box-shadow:0 0 12px #facc1566;background:linear-gradient(145deg,#331c5c,#1b0c38)}
-.t{font-size:9px;color:#a5b4fc;font-weight:700}
-.n{font-size:15px;font-weight:900;color:#fff;text-shadow:0 0 8px #00ffcc88;margin-top:2px}
-.x.h .n{color:#facc15;text-shadow:0 0 10px #facc15aa}
-.nt{font-size:10px;color:#c4b5fd;text-align:center;opacity:.8}
-</style>
-</head>
-<body>
-<div class="bg"></div><div class="ov"></div>
-<h1>🟠 LUMIEL</h1>
-<div class="sub">THE BRAIN MAGIC & PATTERN ILLUSION SHOW</div>
-<div class="c">
-  <div class="top"><span>⚡ LIVE DRAW BOARD</span><span id="s" class="b" onclick="load()">SYNCING...</span></div>
-  <div class="l">3D LOTTO (SWERTRES)</div><div class="g" id="g3"></div>
-  <div class="l">2D LOTTO (EZ2)</div><div class="g" id="g2"></div>
-  <div class="l">STL (PARES · SWER2 · SWER3)</div><div class="g" id="gs"></div>
-</div>
-<div class="c" style="border-color:#00ffcc66">
-  <div style="font-size:11px;color:#00ffcc;font-weight:800;margin-bottom:4px">🧠 FREQUENCY ILLUSION SCANNER</div>
-  <div id="ai" style="font-size:12px;line-height:1.5;color:#e0e7ff"></div>
-</div>
-<div class="nt" id="ts">For statistical curiosity, pattern education & entertainment only.</div>
+import os
+import smtplib
+from email.message import EmailMessage
+from datetime import datetime
+from openai import OpenAI
 
-<script>
-const FB = {
-  d3: [{t:"2PM",n:"3-6-2"}, {t:"5PM",n:"6-0-5"}, {t:"9PM",n:"4-7-8"}],
-  d2: [{t:"2PM",n:"18-10"}, {t:"5PM",n:"23-12"}, {t:"9PM",n:"06-07"}],
-  st: [{t:"PARES",n:"12-34"}, {t:"SWER2",n:"08-21"}, {t:"SWER3",n:"4-1-8"}]
-};
+# 1. Load your secret keys from GitHub Secrets (never type them directly here!)
+OPENAI_API_KEY = os.environ["OPENAI_API_KEY"]
+EMAIL_SENDER = os.environ["EMAIL_SENDER"]       # Your Gmail address
+EMAIL_PASSWORD = os.environ["EMAIL_PASSWORD"]   # Your Gmail App Password
+EMAIL_RECEIVER = os.environ["EMAIL_RECEIVER"]   # Where to send the daily report
 
-function draw(d, ok) {
-  const s = document.getElementById("s");
-  s.textContent = ok ? "● LIVE" : "● CACHED ↻";
-  s.className = ok ? "b" : "b x";
-  const r = (i, a) => document.getElementById(i).innerHTML = a.map((v, k) =>
-    `<div class="x ${k == 2 ? 'h' : ''}"><div class="t">${v.t}</div><div class="n">${v.n}</div></div>`
-  ).join("");
-  r("g3", d.d3); r("g2", d.d2); r("gs", d.st);
+# 2. Customize your personal details here (NO sensitive IDs or passwords!)
+MY_PROFILE = """
+Name: [Your Full Name]
+Countries/States I've Lived In: Philippines, [Add any US states or other countries]
+Subscriptions & Bills I Currently Pay: [e.g., Netflix, Spotify, Gym, Cloud Storage]
+Notes: Check for unclaimed property portals, active class-action rebates, unused digital credits, and high-value freelance/bug-bounty/promo opportunities.
+"""
 
-  const f = {};
-  [...d.d3, ...d.st].map(x => x.n).join("").replace(/\D/g, "").split("").forEach(c => f[c] = (f[c] || 0) + 1);
-  let md = "1", mc = 0;
-  for (const k in f) if (f[k] > mc) { mc = f[k]; md = k; }
-  document.getElementById("ai").textContent =
-    `Pattern Alert: Ang numerong "${md}" ay lumitaw nang ${mc} beses sa 3D & STL cycle ngayon (Frequency Illusion).`;
-}
+def find_money():
+    client = OpenAI(api_key=OPENAI_API_KEY)
+    today = datetime.now().strftime("%B %d, %Y")
 
-async function fetchViaProxy(targetUrl) {
-  const proxies = [
-    `https://allorigins.win{encodeURIComponent(targetUrl)}`,
-    `https://corsproxy.io{encodeURIComponent(targetUrl)}`
-  ];
-  for (const p of proxies) {
-    try {
-      const res = await fetch(p);
-      if (!res.ok) continue;
-      if (p.includes("allorigins")) {
-        const j = await res.json();
-        if (j.contents) return j.contents;
-      } else {
-        return await res.text();
-      }
-    } catch (e) {}
-  }
-  return null;
-}
+    prompt = f"""
+    Today is {today}. Act as an automated Daily Money Scout.
+    Based on this profile:
+    {MY_PROFILE}
 
-async function load() {
-  document.getElementById("s").textContent = "SYNCING...";
-  try {
-    const html = await fetchViaProxy("https://lottopcso.com");
-    if (!html) throw new Error("Proxy failed");
+    Give me a short, actionable daily report with:
+    1. TOP DAILY MOVE: One specific, legitimate action I can take today (under 10 minutes) to claim owed money, get a rebate, or cancel an unused expense.
+    2. UNCLAIMED FUNDS CHECKLIST: Direct official government/registry portals I should check for the locations listed.
+    3. READY-TO-SEND DRAFT: If a cancellation or refund email is needed, write the exact message for me to copy-paste.
+    """
 
-    const clean = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    const d3 = [...clean.matchAll(/Swertres.*?(\d-\d-\d)/gi)].map(m => m);
-    const d2 = [...clean.matchAll(/EZ2.*?(\d{2}-\d{2})/gi)].map(m => m);
-    const sp = clean.match(/Pares.*?(\d{2}-\d{2})/i);
-    const s2 = clean.match(/Swer2.*?(\d{2}-\d{2})/i);
-    const s3 = clean.match(/Swer3.*?(\d-\d-\d)/i);
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0.3
+    )
+    return response.choices[0].message.content
 
-    if (d3.length === 0 && d2.length === 0) throw new Error("No match");
+def send_email(report_text):
+    msg = EmailMessage()
+    msg["Subject"] = f"💰 Daily Money Scout Report - {datetime.now().strftime('%Y-%m-%d')}"
+    msg["From"] = EMAIL_SENDER
+    msg["To"] = EMAIL_RECEIVER
+    msg.set_content(report_text)
 
-    draw({
-      d3: [
-        {t:"2PM", n: d3 || FB.d3.n},
-        {t:"5PM", n: d3 || FB.d3.n},
-        {t:"9PM", n: d3 || FB.d3.n}
-      ],
-      d2: [
-        {t:"2PM", n: d2 || FB.d2.n},
-        {t:"5PM", n: d2 || FB.d2.n},
-        {t:"9PM", n: d2 || FB.d2.n}
-      ],
-      st: [
-        {t:"PARES", n: sp ? sp : FB.st.n},
-        {t:"SWER2", n: s2 ? s2 : FB.st.n},
-        {t:"SWER3", n: s3 ? s3 : FB.st.n}
-      ]
-    }, true);
-    document.getElementById("ts").textContent =
-      `Live Auto-Sync · ${new Date().toLocaleTimeString('en-PH')} · Entertainment only.`;
-  } catch (e) {
-    draw(FB, false);
-  }
-}
+    # Connects to Gmail SMTP to deliver your daily report
+    with smtplib.SMTP_SSL("https://gmail.com", 465) as smtp:
+        smtp.login(EMAIL_SENDER, EMAIL_PASSWORD)
+        smtp.send_message(msg)
 
-load();
-setInterval(load, 300000);
-</script>
-</body>
-</html>
+if __name__ == "__main__":
+    print("Running Daily Money Scout...")
+    report = find_money()
+    send_email(report)
+    print("Report emailed successfully!")
