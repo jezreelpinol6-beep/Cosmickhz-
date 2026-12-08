@@ -48,7 +48,7 @@ def send_email(report_text):
     msg.set_content(report_text)
 
     # Connects to Gmail SMTP to deliver your daily report
-    with smtplib.SMTP_SSL("https://gmail.com", 465) as smtp:
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
         smtp.login(EMAIL_SENDER, EMAIL_PASSWORD)
         smtp.send_message(msg)
 
