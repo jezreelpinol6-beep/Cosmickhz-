@@ -30,7 +30,7 @@ jobs:
 
       - name: Save Report to GitHub
         run: |
-          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.email "github-actions[bot]@github.com"
           git config --local user.name "github-actions[bot]"
           git add DAILY_REPORT.md
           git commit -m "Update daily money report" || exit 0
