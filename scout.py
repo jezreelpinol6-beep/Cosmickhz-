@@ -1,59 +1,43 @@
+
 import os
-import smtplib
-from email.message import EmailMessage
 from datetime import datetime
-from openai import OpenAI
+from google import genai
 
-# 1. Load your secret keys from GitHub Secrets (never type them directly here!)
-OPENAI_API_KEY = os.environ["OPENAI_API_KEY"]
-EMAIL_SENDER = os.environ["EMAIL_SENDER"]       # Your Gmail address
-EMAIL_PASSWORD = os.environ["EMAIL_PASSWORD"]   # Your Gmail App Password
-EMAIL_RECEIVER = os.environ["EMAIL_RECEIVER"]   # Where to send the daily report
+# Uses ONLY your 1 free Gemini API key!
+GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
-# 2. Customize your personal details here (NO sensitive IDs or passwords!)
 MY_PROFILE = """
-Name: [Your Full Name]
-Countries/States I've Lived In: Philippines, [Add any US states or other countries]
-Subscriptions & Bills I Currently Pay: [e.g., Netflix, Spotify, Gym, Cloud Storage]
-Notes: Check for unclaimed property portals, active class-action rebates, unused digital credits, and high-value freelance/bug-bounty/promo opportunities.
+Location: Philippines (Global online access)
+Goal: Find legitimate daily ways to recover owed money, save on expenses, and build real passive/active income streams (including music royalties/sync licensing, digital products, and online opportunities).
 """
 
-def find_money():
-    client = OpenAI(api_key=OPENAI_API_KEY)
+def generate_daily_report():
+    client = genai.Client(api_key=GEMINI_API_KEY)
     today = datetime.now().strftime("%B %d, %Y")
 
     prompt = f"""
-    Today is {today}. Act as an automated Daily Money Scout.
-    Based on this profile:
-    {MY_PROFILE}
+    Today is {today}. Act as my automated 24/7 Money & Income Scout.
+    Profile: {MY_PROFILE}
 
-    Give me a short, actionable daily report with:
-    1. TOP DAILY MOVE: One specific, legitimate action I can take today (under 10 minutes) to claim owed money, get a rebate, or cancel an unused expense.
-    2. UNCLAIMED FUNDS CHECKLIST: Direct official government/registry portals I should check for the locations listed.
-    3. READY-TO-SEND DRAFT: If a cancellation or refund email is needed, write the exact message for me to copy-paste.
+    Create a practical, no-nonsense daily action report with 4 sections:
+    1. TODAY'S 10-MINUTE MONEY MOVE: One concrete action I can take today to claim owed money, get a rebate/promo, or cut a wasted expense.
+    2. LEGITIMATE MUSIC & ROYALTY INCOME IDEA: One real, platform-compliant way to earn royalties or licensing fees from music/audio (e.g., sync licensing libraries, royalty-free stock audio, YouTube Content ID) without violating streaming rules.
+    3. GLOBAL & PHILIPPINE ONLINE INCOME OPPORTUNITY: One real, active remote task, bug bounty, affiliate, or digital asset strategy I can work on today.
+    4. READY-TO-USE TEMPLATE: A short script, pitch email, or checklist to execute today's top move immediately.
     """
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.3
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt,
     )
-    return response.choices[0].message.content
-
-def send_email(report_text):
-    msg = EmailMessage()
-    msg["Subject"] = f"💰 Daily Money Scout Report - {datetime.now().strftime('%Y-%m-%d')}"
-    msg["From"] = EMAIL_SENDER
-    msg["To"] = EMAIL_RECEIVER
-    msg.set_content(report_text)
-
-    # Connects to Gmail SMTP to deliver your daily report
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
-        smtp.login(EMAIL_SENDER, EMAIL_PASSWORD)
-        smtp.send_message(msg)
+    return response.text
 
 if __name__ == "__main__":
-    print("Running Daily Money Scout...")
-    report = find_money()
-    send_email(report)
-    print("Report emailed successfully!")
+    print("Scouting opportunities...")
+    report = generate_daily_report()
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M UTC")
+    
+    with open("DAILY_REPORT.md", "w", encoding="utf-8") as f:
+        f.write(f"# 💰 Daily Money & Income Report\n*Last Updated: {timestamp}*\n\n")
+        f.write(report)
+    print("Saved to DAILY_REPORT.md!")
