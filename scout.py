@@ -26,11 +26,11 @@ def generate_daily_report():
     4. READY-TO-USE TEMPLATE: A short script, pitch email, or checklist to execute today's top move immediately.
     """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite"
-
+        response = client.models.generate_content(
+        model="gemini-2.5-flash-lite",
         contents=prompt,
     )
+
     return response.text
 
 if __name__ == "__main__":
