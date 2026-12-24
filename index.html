@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unli-Distance Web Walkie-Talkie</title>
+  <script src="https:cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js
+"></script>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b0f19;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .radio {
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+    .screen {
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      font-family: monospace;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 10px;
+      font-size: 1rem;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .connect-btn { background: #38bdf8; color: #082f49; margin-bottom: 14px; }
+    .ptt-btn {
+      background: #ef4444;
+      color: white;
+      padding: 26px;
+      font-size: 1.2rem;
+      user-select: none;
+      touch-action: none;
+    }
+    .ptt-btn:active { background: #22c55e; }
+  </style>
+</head>
+<body>
+  <div class="radio">
+    <h2>📻 UNLI-RANGE RADIO</h2>
+    <div class="screen">
+      <div id="channelLabel" style="color:#38bdf8; font-weight:bold;">WALANG CHANNEL</div>
+      <div id="status" style="margin-top:8px; color:#94a3b8;">Mag-type ng Channel Name sa baba</div>
+    </div>
+
+    <input type="text" id="channelInput" placeholder="HALIMBAWA: TROPA123" />
+    <button class="connect-btn" onclick="joinChannel()">🔗 SUMALI SA CHANNEL</button>
+
+    <button class="ptt-btn" id="pttBtn">🎙️ PINDUTIN PARA MAGSALITA</button>
+    <audio id="remoteAudio" autoplay></audio>
+  </div>
+
+  <script>
+    let peer = null;
+    let localStream = null;
+    let audioCtx = null;
+    let staticNode = null;
+
+    function playStatic(on) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (on) {
+        const bufferSize = audioCtx.sampleRate * 2;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+        staticNode = audioCtx.createBufferSource();
+        staticNode.buffer = buffer;
+        staticNode.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1200;
+
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.04;
+
+        staticNode.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        staticNode.start();
+      } else if (staticNode) {
+        staticNode.stop();
+        staticNode = null;
+        // Roger beep
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.frequency.value = 1000;
+        g.gain.value = 0.08;
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.12);
+      }
+    }
+
+    async function getMic() {
+      if (!localStream) {
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        localStream.getAudioTracks()[0].enabled = false;
+      }
+      return localStream;
+    }
+
+    async function joinChannel() {
+      const ch = document.getElementById("channelInput").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (!ch) return alert("Mag-type muna ng Channel Name (hal. TROPA123).");
+
+      const stream = await getMic();
+      if (peer) peer.destroy();
+
+      const hostId = "WT-CH-" + ch + "-1";
+      const guestId = "WT-CH-" + ch + "-2";
+
+      document.getElementById("channelLabel").textContent = "CHANNEL: " + ch;
+      document.getElementById("status").textContent = "⏳ Kumokonekta sa channel...";
+
+      // Subukang maging Host (#1) muna
+      peer = new Peer(hostId);
+
+      peer.on("open", () => {
+        document.getElementById("status").textContent = "🟡 Nasa channel na! Hintayin ang kausap.";
+      });
+
+      peer.on("call", (call) => {
+        call.answer(stream);
+        setupCall(call);
+      });
+
+      // Kung may nauna na sa Host (#1), automatic magiging Guest (#2) at tatawag
+      peer.on("error", (err) => {
+        if (err.type === "unavailable-id") {
+          peer = new Peer(guestId);
+          peer.on("open", () => {
+            const call = peer.call(hostId, stream);
+            setupCall(call);
+          });
+        } else {
+          document.getElementById("status").textContent = "⚠️ Error: " + err.type;
+        }
+      });
+    }
+
+    function setupCall(call) {
+      document.getElementById("status").textContent = "🟢 KONEKTADO NA! Pindutin ang PTT.";
+      call.on("stream", (remoteStream) => {
+        document.getElementById("remoteAudio").srcObject = remoteStream;
+      });
+    }
+
+    const ptt = document.getElementById("pttBtn");
+    const startTalk = () => {
+      if (localStream) {
+        localStream.getAudioTracks()[0].enabled = true;
+        playStatic(true);
+        document.getElementById("status").textContent = "🔴 NAGSA-SALITA KA...";
+      }
+    };
+    const stopTalk = () => {
+      if (localStream) {
+        localStream.getAudioTracks()[0].enabled = false;
+        playStatic(false);
+        document.getElementById("status").textContent = "🟢 Konektado (Nakikinig)";
+      }
+    };
+
+    ptt.addEventListener("mousedown", startTalk);
+    ptt.addEventListener("mouseup", stopTalk);
+    ptt.addEventListener("touchstart", (e) => { e.preventDefault(); startTalk(); });
+    ptt.addEventListener("touchend", stopTalk);
+  </script>
+</body>
+</html>
