@@ -1,205 +1,235 @@
 <!DOCTYPE html>
 <html lang="tl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unli-Distance Web Walkie-Talkie</title>
-  <script src="https:cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js
-"></script>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background: #0b0f19;
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 16px;
-    }
-    .radio {
-      background: #1e293b;
-      border: 2px solid #334155;
-      border-radius: 20px;
-      padding: 24px;
-      width: 100%;
-      max-width: 360px;
-      text-align: center;
-    }
-    .screen {
-      background: #0f172a;
-      border: 1px solid #38bdf8;
-      border-radius: 12px;
-      padding: 14px;
-      margin: 14px 0;
-      font-family: monospace;
-    }
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      border-radius: 10px;
-      border: none;
-      margin-bottom: 10px;
-      font-size: 1rem;
-      text-align: center;
-      text-transform: uppercase;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .connect-btn { background: #38bdf8; color: #082f49; margin-bottom: 14px; }
-    .ptt-btn {
-      background: #ef4444;
-      color: white;
-      padding: 26px;
-      font-size: 1.2rem;
-      user-select: none;
-      touch-action: none;
-    }
-    .ptt-btn:active { background: #22c55e; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSMIC-BEEP // Offline RF-Audio Telemetry & Enforcement Terminal</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0f172a;
+    --border: #1e293b;
+    --accent: #10b981;
+    --accent-dim: rgba(16, 185, 129, 0.15);
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', monospace; }
+  body { background: var(--bg); color: var(--text); padding: 12px; max-width: 540px; margin: 0 auto; }
+  
+  header {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .brand h1 { font-size: 1.05rem; color: var(--accent); letter-spacing: 1px; }
+  .brand p { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+  .badge {
+    background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent);
+    padding: 4px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: bold;
+  }
+
+  .security-bar {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px; margin-bottom: 12px; display: flex; gap: 8px; align-items: center;
+  }
+  .security-bar label { font-size: 0.72rem; color: var(--warn); white-space: nowrap; }
+  .security-bar input {
+    width: 100%; background: #020617; border: 1px solid #334155; color: #38bdf8;
+    padding: 6px 8px; border-radius: 5px; font-size: 0.8rem;
+  }
+
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .tab {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 10px 6px; border-radius: 8px; text-align: center; font-size: 0.75rem;
+    cursor: pointer; font-weight: bold; transition: 0.2s;
+  }
+  .tab.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+  .panel { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .panel.active { display: block; }
+
+  h2 { font-size: 0.85rem; color: #94a3b8; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+  input[type="text"], select, textarea {
+    width: 100%; background: #020617; border: 1px solid #334155; color: var(--text);
+    padding: 9px; border-radius: 6px; font-size: 0.85rem;
+  }
+  textarea { resize: none; height: 64px; }
+
+  .btn {
+    width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold;
+    font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: 0.2s;
+  }
+  .btn-tx { background: var(--accent); color: #020617; }
+  .btn-tx:active { transform: scale(0.98); }
+  .btn-sos { background: var(--danger); color: #fff; margin-top: 8px; }
+  .btn-rx { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; margin-bottom: 10px; }
+  .btn-rx.listening { background: rgba(56, 189, 248, 0.2); animation: pulse 1.2s infinite; }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+  }
+
+  .telemetry-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .t-box { background: #020617; border: 1px solid #1e293b; padding: 8px; border-radius: 6px; text-align: center; }
+  .t-box span { display: block; font-size: 0.65rem; color: var(--muted); }
+  .t-box strong { font-size: 0.78rem; color: #38bdf8; }
+
+  .rx-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .spectrum {
+    height: 36px; background: #020617; border-radius: 6px; margin-bottom: 10px;
+    display: flex; align-items: flex-end; gap: 3px; padding: 4px; overflow: hidden;
+  }
+  .bar { flex: 1; background: var(--accent); height: 10%; transition: height 0.08s; border-radius: 2px; }
+
+  .log-feed { max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .log-item {
+    background: #020617; border-left: 3px solid var(--accent); padding: 8px 10px;
+    border-radius: 4px; font-size: 0.78rem;
+  }
+  .log-item.sos { border-left-color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+  .log-item.park { border-left-color: var(--warn); }
+  .log-meta { font-size: 0.65rem; color: var(--muted); margin-bottom: 3px; display: flex; justify-content: space-between; }
+
+  .parking-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .p-card {
+    background: #020617; border: 1px solid #334155; padding: 8px; border-radius: 6px;
+    display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem;
+  }
+  .p-card button {
+    background: var(--warn); color: #000; border: none; padding: 5px 8px;
+    border-radius: 4px; font-weight: bold; font-size: 0.7rem; cursor: pointer;
+  }
+</style>
 </head>
 <body>
-  <div class="radio">
-    <h2>📻 UNLI-RANGE RADIO</h2>
-    <div class="screen">
-      <div id="channelLabel" style="color:#38bdf8; font-weight:bold;">WALANG CHANNEL</div>
-      <div id="status" style="margin-top:8px; color:#94a3b8;">Mag-type ng Channel Name sa baba</div>
-    </div>
 
-    <input type="text" id="channelInput" placeholder="HALIMBAWA: TROPA123" />
-    <button class="connect-btn" onclick="joinChannel()">🔗 SUMALI SA CHANNEL</button>
-
-    <button class="ptt-btn" id="pttBtn">🎙️ PINDUTIN PARA MAGSALITA</button>
-    <audio id="remoteAudio" autoplay></audio>
+<header>
+  <div class="brand">
+    <h1>📡 COSMIC-BEEP v1.0</h1>
+    <p>Offline Audio-FSK Beeper & Telemetry Node</p>
   </div>
+  <div class="badge" id="netStatus">OFFLINE READY</div>
+</header>
 
-  <script>
-    let peer = null;
-    let localStream = null;
-    let audioCtx = null;
-    let staticNode = null;
+<!-- ENCRYPTED HANDSHAKE KEY -->
+<div class="security-bar">
+  <label>🔐 HANDSHAKE KEY:</label>
+  <input type="text" id="secretKey" value="MLANG-LGU-2026" placeholder="Secret Channel Key">
+</div>
 
-    function playStatic(on) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (on) {
-        const bufferSize = audioCtx.sampleRate * 2;
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+<!-- NAVIGATION TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('chat', this)">💬 BEEP CHAT</div>
+  <div class="tab" onclick="switchTab('parking', this)">🅿️ LGU PARKING</div>
+  <div class="tab" onclick="switchTab('telemetry', this)">🛰️ SOS / SENSOR</div>
+</div>
 
-        staticNode = audioCtx.createBufferSource();
-        staticNode.buffer = buffer;
-        staticNode.loop = true;
+<!-- TAB 1: OFFLINE BEEPER CHAT -->
+<div id="chat" class="panel active">
+  <h2>Offline Mesh / Radio Text Burst</h2>
+  <div class="field">
+    <label>Callsign / Unit ID</label>
+    <input type="text" id="unitId" value="UNIT-01">
+  </div>
+  <div class="field">
+    <label>Mensahe (Ultra-compressed packet)</label>
+    <textarea id="chatMsg" placeholder="I-type ang mensahe (walang internet/load)...">Copy, standby sa Poblacion checkpoint.</textarea>
+  </div>
+  <button class="btn btn-tx" onclick="transmitPacket('CHAT')">🔊 TRANSMIT AUDIO-FSK BEEP</button>
+</div>
 
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.value = 1200;
+<!-- TAB 2: LGU PARKING ENFORCEMENT -->
+<div id="parking" class="panel">
+  <h2>LGU Pay Parking & Violation Dispatch</h2>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+    <div class="field">
+      <label>Plate Number</label>
+      <input type="text" id="plateNo" placeholder="ABC-1234" style="text-transform:uppercase;">
+    </div>
+    <div class="field">
+      <label>Slot / Zone</label>
+      <input type="text" id="slotNo" value="MKT-04">
+    </div>
+  </div>
+  <div class="field">
+    <label>Action / Status</label>
+    <select id="parkAction">
+      <option value="PARK_IN">PARK IN (₱20/hr Active Timer)</option>
+      <option value="NO_PARK_VIOLATION">VIOLATION: No Free Parking Zone (₱500)</option>
+      <option value="OVERSTAY">ALERT: Overstaying Vehicle</option>
+    </select>
+  </div>
+  <button class="btn btn-tx" style="background:var(--warn);" onclick="logAndBeepParking()">📟 LOG & DISPATCH BEEPER ALERT</button>
+  
+  <div class="parking-list" id="activeParks"></div>
+</div>
 
-        const gain = audioCtx.createGain();
-        gain.gain.value = 0.04;
+<!-- TAB 3: TELEMETRY & EMERGENCY SOS -->
+<div id="telemetry" class="panel">
+  <h2>Live Device Telemetry & Emergency Beacon</h2>
+  <div class="telemetry-grid">
+    <div class="t-box"><span>GPS LAT/LON</span><strong id="gpsVal">6.94, 124.88</strong></div>
+    <div class="t-box"><span>BATTERY</span><strong id="batVal">92%</strong></div>
+    <div class="t-box"><span>MOTION</span><strong id="motionVal">NORMAL</strong></div>
+  </div>
+  <button class="btn btn-tx" onclick="transmitPacket('TELEMETRY')">📡 SEND TELEMETRY PING</button>
+  <button class="btn btn-sos" onclick="transmitPacket('SOS')">🚨 BROADCAST EMERGENCY SOS BEACON</button>
+</div>
 
-        staticNode.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
-        staticNode.start();
-      } else if (staticNode) {
-        staticNode.stop();
-        staticNode = null;
-        // Roger beep
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.frequency.value = 1000;
-        g.gain.value = 0.08;
-        osc.connect(g);
-        g.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.12);
-      }
-    }
+<!-- RECEIVER & DECODER TERMINAL -->
+<div class="rx-box">
+  <h2>📻 Clip-On Beeper Receiver & Decoder</h2>
+  <button class="btn btn-rx" id="listenBtn" onclick="toggleReceiver()">🎙️ START LISTENING (MIC / RADIO INPUT)</button>
+  <div class="spectrum" id="spectrum"></div>
+  <div class="log-feed" id="logFeed">
+    <div class="log-item">
+      <div class="log-meta"><span>SYSTEM READY</span><span>FSK 1200/2200Hz</span></div>
+      Handa nang magpadala at tumanggap ng encrypted offline beeper packets. Puwedeng i-test sa speaker-to-mic ng dalawang cellphone.
+    </div>
+  </div>
+</div>
 
-    async function getMic() {
-      if (!localStream) {
-        localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        localStream.getAudioTracks()[0].enabled = false;
-      }
-      return localStream;
-    }
+<script>
+  // Build spectrum bars
+  const spec = document.getElementById('spectrum');
+  for (let i = 0; i < 24; i++) {
+    const b = document.createElement('div');
+    b.className = 'bar';
+    spec.appendChild(b);
+  }
+  const bars = document.querySelectorAll('.bar');
 
-    async function joinChannel() {
-      const ch = document.getElementById("channelInput").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-      if (!ch) return alert("Mag-type muna ng Channel Name (hal. TROPA123).");
+  // Switch Tabs
+  function switchTab(id, el) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
 
-      const stream = await getMic();
-      if (peer) peer.destroy();
+  // Telemetry Sensors (GPS & Battery)
+  let currentGPS = "6.9450, 124.8812";
+  if ("geolocation" in navigator) {
+    navigator.geolocation.getCurrentPosition(pos => {
+      currentGPS = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+      document.getElementById('gpsVal').textContent = currentGPS;
+    }, () => {});
+  }
+  if ("getBattery" in navigator) {
+    navigator.getBattery().then(bat => {
+      document.getElementById('batVal').textContent = Math.round(bat.level * 100) + "%";
+    });
+  }
 
-      const hostId = "WT-CH-" + ch + "-1";
-      const guestId = "WT-CH-" + ch + "-2";
-
-      document.getElementById("channelLabel").textContent = "CHANNEL: " + ch;
-      document.getElementById("status").textContent = "⏳ Kumokonekta sa channel...";
-
-      // Subukang maging Host (#1) muna
-      peer = new Peer(hostId);
-
-      peer.on("open", () => {
-        document.getElementById("status").textContent = "🟡 Nasa channel na! Hintayin ang kausap.";
-      });
-
-      peer.on("call", (call) => {
-        call.answer(stream);
-        setupCall(call);
-      });
-
-      // Kung may nauna na sa Host (#1), automatic magiging Guest (#2) at tatawag
-      peer.on("error", (err) => {
-        if (err.type === "unavailable-id") {
-          peer = new Peer(guestId);
-          peer.on("open", () => {
-            const call = peer.call(hostId, stream);
-            setupCall(call);
-          });
-        } else {
-          document.getElementById("status").textContent = "⚠️ Error: " + err.type;
-        }
-      });
-    }
-
-    function setupCall(call) {
-      document.getElementById("status").textContent = "🟢 KONEKTADO NA! Pindutin ang PTT.";
-      call.on("stream", (remoteStream) => {
-        document.getElementById("remoteAudio").srcObject = remoteStream;
-      });
-    }
-
-    const ptt = document.getElementById("pttBtn");
-    const startTalk = () => {
-      if (localStream) {
-        localStream.getAudioTracks()[0].enabled = true;
-        playStatic(true);
-        document.getElementById("status").textContent = "🔴 NAGSA-SALITA KA...";
-      }
-    };
-    const stopTalk = () => {
-      if (localStream) {
-        localStream.getAudioTracks()[0].enabled = false;
-        playStatic(false);
-        document.getElementById("status").textContent = "🟢 Konektado (Nakikinig)";
-      }
-    };
-
-    ptt.addEventListener("mousedown", startTalk);
-    ptt.addEventListener("mouseup", stopTalk);
-    ptt.addEventListener("touchstart", (e) => { e.preventDefault(); startTalk(); });
-    ptt.addEventListener("touchend", stopTalk);
-  </script>
-</body>
-</html>
+  // Simple XOR + Hash Handshake Signature
+  function signPayload(data, key) {
+    let hash = 0;
