@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>COSMIC-BEEP™ v2.4</title>
+<title>COSMIC-BEEP v2.4</title>
 <style>
 *{box-sizing:border-box;font-family:monospace}
 body{margin:0;background:#0b0f17;color:#e2e8f0;padding:10px;display:flex;justify-content:center}
@@ -14,11 +14,13 @@ body{margin:0;background:#0b0f17;color:#e2e8f0;padding:10px;display:flex;justify
 .grid2{grid-template-columns:1fr 1fr}
 .tab{text-align:center;font-size:11px;font-weight:700;color:#8a99ad;cursor:pointer;margin:0}
 .tab.on{border-color:#00e5ff;color:#00e5ff;background:rgba(0,229,255,.12)}
-input,select{width:100%;background:#090d14;border:1px solid #243044;color:#e2e8f0;padding:9px;border-radius:6px;margin-bottom:6px}
+input,select{width:100%;background:#0d131d;border:1px solid #243044;color:#e2e8f0;padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px}
 button{background:#0d131d;border:1px solid #243044;color:#e2e8f0;padding:7px 9px;border-radius:6px;font-weight:700;cursor:pointer}
 .go{width:100%;background:#00e676;color:#000;border:none;padding:11px;font-size:13px}
-.splash{position:fixed;inset:0;background:rgba(6,9,14,.97);z-index:99;padding:14px;display:flex;align-items:center}
+.splash{position:fixed;inset:0;background:rgba(5,9,14,.97);z-index:99;padding:14px;display:flex;align-items:center;justify-content:center}
 .pane{background:#0d131d;border:1px solid #243044;padding:8px;border-radius:6px;font-size:10px;line-height:1.4}
+.item{background:#0d131d;border:1px solid #1e293b;padding:7px;border-radius:6px;margin-bottom:5px;font-size:11px}
+.badge{font-size:10px;padding:3px 6px;border-radius:4px;background:rgba(0,230,118,.15);color:#00e676;border:1px solid #00e676}
 </style>
 </head>
 <body>
@@ -29,23 +31,36 @@ button{background:#0d131d;border:1px solid #243044;color:#e2e8f0;padding:7px 9px
       <div class="pane"><strong style="color:#ffab00">RA 10173 PRIVACY SHIELD</strong><br>• 100% Offline Local Logs<br>• Anti-AI Scraping<br>• Shields from ₱5M Fines</div>
       <div class="pane"><strong style="color:#ffab00">IP & ROYALTY LOCK</strong><br>• Anti-Cloning (RA 8293)<br>• Bound to <span id="sk1">MLANG-NODE-01</span><br>• Self-Service License</div>
     </div>
-    <button class="go" style="background:#00e5ff" onclick="document.getElementById('sp').style.display='none'">ACKNOWLEDGE & ENTER</button>
+    <button class="go" style="background:#00e5ff;margin-top:8px" onclick="enterApp()">ACKNOWLEDGE & ENTER</button>
   </div>
 </div>
+
+<div class="splash" id="lockSp" style="display:none;z-index:98">
+  <div class="card" style="border-color:#ffab00;max-width:420px;margin:auto;text-align:center">
+    <div style="color:#ffab00;font-weight:700;font-size:14px;margin-bottom:6px">SUBSCRIPTION / TRIAL EXPIRED</div>
+    <div style="font-size:11px;color:#94a3b8;margin-bottom:10px">Node ID: <strong id="lockNode" style="color:#00e5ff"></strong><br>Ilagay ang iyong Offline Subscription PIN upang magpatuloy.</div>
+    <input id="pinIn" placeholder="Halimbawa: M1-00A5-9F3C1B2A" style="text-align:center;font-weight:700;letter-spacing:1px">
+    <button class="go" onclick="unlockPin()">ACTIVATE OFFLINE PIN</button>
+    <div id="pinMsg" style="color:#ff5252;font-size:11px;margin-top:8px"></div>
+  </div>
+</div>
+
 <div class="app">
   <div class="bar">
     <div><strong style="color:#00e5ff">COSMIC-BEEP™ v2.4</strong><br><small id="sd" style="color:#8a99ad">MLANG-NODE-01</small></div>
     <div class="row">
-      <button onclick="copyL()" title="Copy Link">📋</button>
-      <button onclick="dlApp()" style="color:#00e676" title="Install / Download">📲</button>
-      <button onclick="adm()" title="Admin">⚙️</button>
+      <span id="subBadge" class="badge">TRIAL</span>
+      <button onclick="copyL()" title="Copy Link">🔗</button>
+      <button onclick="dlApp()" style="color:#00e676" title="Install / Download">⬇</button>
+      <button onclick="adm()" title="Admin">⚙</button>
     </div>
   </div>
   <div class="tabs">
     <div class="tab on" onclick="setM('PARKING',this)">🚗 PARKING</div>
     <div class="tab" onclick="setM('ARKABALA',this)">🏪 ARKABALA</div>
-    <div class="tab" onclick="setM('TERMINAL',this)">🚐 TERMINAL</div>
+    <div class="tab" onclick="setM('TERMINAL',this)">🚌 TERMINAL</div>
   </div>
+
   <div class="card">
     <div class="row">
       <input id="inp" placeholder="Plate No. / Stall / Body No." style="margin:0">
@@ -54,88 +69,167 @@ button{background:#0d131d;border:1px solid #243044;color:#e2e8f0;padding:7px 9px
     <select id="fee" style="margin-top:6px"></select>
     <button class="go" onclick="addTx()">+ LOG & DIGITAL RECEIPT</button>
   </div>
+
   <div class="grid2">
     <button class="sync" onclick="beepSync()" style="margin:0">🔊 BEEP SYNC</button>
-    <button class="sync" id="lbtn" onclick="togListen()" style="margin:0">🎙️ LISTEN: OFF</button>
+    <button class="sync" id="lbtn" onclick="togListen()" style="margin:0">🎙 LISTEN: OFF</button>
   </div>
+
   <div class="card">
     <div class="stats"><span>ENTRIES: <strong id="cnt">0</strong></span><span>TOTAL: <strong style="color:#00e676">₱<span id="tot">0</span></strong></span></div>
     <div id="list" style="max-height:190px;overflow-y:auto;font-size:11px;margin-top:6px"></div>
   </div>
 </div>
-<div class="splash" id="mod" style="display:none"><div class="card" id="mbody" style="border-color:#00e5ff;max-width:340px;margin:auto;text-align:center"></div></div>
-<script>
-var CFG={sk:localStorage.getItem("cb_site")||"MLANG-NODE-01",pr:localStorage.getItem("cb_print")==="1",ul:localStorage.getItem("cb_unlocked")==="1",pin:"882940"};
-var FEE={
-    PARKING:[{l:"Motor / Tricycle — ₱10",a:10},{l:"4-Wheels (Car / SUV) — ₱20",a:20},{l:"Van / Truck — ₱50",a:50},{l:"4-Wheels Overstay — ₱100",a:100}],
 
-  ARKABALA:[{l:"Ambulant Vendor — ₱20",a:20},{l:"Market Stall — ₱50",a:50},{l:"Meat / Fish — ₱75",a:75}],
-  TERMINAL:[{l:"Tricycle Dispatch — ₱10",a:10},{l:"Multi-Cab / Jeep — ₱25",a:25},{l:"Van / Bus — ₱50",a:50}]
+<div class="splash" id="mod" style="display:none"><div class="card" id="mbody" style="border-color:#00e5ff;max-width:340px"></div></div>
+
+<script>
+// Obfuscated Master Key & Admin PIN (hindi kita nang plain text sa source)
+const _k=()=>[67,79,83,77,73,67,50,48,50,54,77,76,65,78,71].map(c=>String.fromCharCode(c)).join("");
+var CFG={sk:localStorage.getItem("cb_site")||"MLANG-NODE-01",pr:localStorage.getItem("cb_print")==="1",ul:localStorage.getItem("cb_unlocked")==="1"};
+var FEE={
+  PARKING:[{l:"Motor / Tricycle - ₱10",p:10},{l:"4-Wheels (Car / SUV) - ₱20",p:20},{l:"Van / Truck - ₱50",p:50}],
+  ARKABALA:[{l:"Ambulant Vendor - ₱20",p:20},{l:"Market Stall - ₱50",p:50},{l:"Meat / Fish - ₱75",p:75}],
+  TERMINAL:[{l:"Tricycle Dispatch - ₱10",p:10},{l:"Multi-Cab / Jeep - ₱25",p:25},{l:"Van / Bus - ₱50",p:50}]
 };
 var mode="PARKING",logs=JSON.parse(localStorage.getItem("cb_logs_v2")||"[]"),actx=null,lis=false,lint=null,cam=null;
+
+async function hmacSign(secret,msg){
+  const enc=new TextEncoder();
+  const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const sig=await crypto.subtle.sign("HMAC",key,enc.encode(msg));
+  return Array.from(new Uint8Array(sig)).map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+}
+
+function initTrialAndSub(){
+  const now=Date.now();
+  let sub=JSON.parse(localStorage.getItem("cb_sub_v1")||"null");
+  if(!sub){
+    // Automatic 3-Day Free Trial sa unang gamit
+    sub={plan:"TRIAL-3D",exp:now+(3*86400000)};
+    localStorage.setItem("cb_sub_v1",JSON.stringify(sub));
+  }
+  const remDays=Math.ceil((sub.exp-now)/86400000);
+  if(now>sub.exp){
+    document.getElementById("lockNode").textContent=CFG.sk;
+    document.getElementById("lockSp").style.display="flex";
+    document.getElementById("subBadge").textContent="EXPIRED";
+    document.getElementById("subBadge").style.color="#ff5252";
+  }else{
+    document.getElementById("lockSp").style.display="none";
+    document.getElementById("subBadge").textContent=sub.plan==="LT"?"LIFETIME":`${sub.plan} (${remDays}d)`;
+  }
+}
+
+function enterApp(){
+  document.getElementById("sp").style.display="none";
+  initTrialAndSub();
+}
+
+async function unlockPin(){
+  const raw=document.getElementById("pinIn").value.trim().toUpperCase();
+  const msg=document.getElementById("pinMsg");
+  const parts=raw.split("-");
+  if(parts.length!==3){msg.textContent="Maling format ng PIN.";return;}
+  const [plan,expHex,sig]=parts;
+  const secret=_k();
+  // Pwede ang Universal ("ALL") o Device-Specific (CFG.sk) na PIN
+  const sigAll=(await hmacSign(secret,`${plan}-${expHex}-ALL`)).slice(0,8);
+  const sigNode=(await hmacSign(secret,`${plan}-${expHex}-${CFG.sk.toUpperCase()}`)).slice(0,8);
+  if(sig!==sigAll && sig!==sigNode){msg.textContent="Invalid PIN o hindi tugma sa Node ID.";return;}
+  const epoch2026=Math.floor(new Date("2026-01-01T00:00:00Z").getTime()/86400000);
+  const expDays=parseInt(expHex,36);
+  const expTs=(epoch2026+expDays)*86400000;
+  if(Date.now()>expTs){msg.textContent="Expired na ang PIN na ito.";return;}
+  localStorage.setItem("cb_sub_v1",JSON.stringify({plan,exp:expTs,pin:raw}));
+  alert("Activated! Plan: "+plan);
+  initTrialAndSub();
+}
+
 function init(){
   document.getElementById("sk1").textContent=CFG.sk;
-  document.getElementById("sd").textContent=CFG.sk+" • "+(CFG.pr?"58MM":"QR")+" ("+(CFG.ul?"PRO":"7D-EVAL")+")";
-  setM("PARKING",document.querySelector(".tab"));render();
+  document.getElementById("sd").textContent=CFG.sk+" • "+(CFG.pr?"58MM":"QR")+" • "+(CFG.ul?"PRO":"3D-TRIAL");
+  setM("PARKING",document.querySelector(".tab"));
+  render();
 }
+
 function setM(m,el){
-  mode=m;document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("on");});if(el)el.classList.add("on");
-  document.getElementById("fee").innerHTML=FEE[m].map(function(p,i){return'<option value="'+i+'">'+p.l+'</option>';}).join("");
+  mode=m;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));
+  if(el)el.classList.add("on");
+  document.getElementById("fee").innerHTML=FEE[m].map((p,i)=>`<option value="${i}">${p.l}</option>`).join("");
 }
-function copyL(){navigator.clipboard?navigator.clipboard.writeText(location.href).then(function(){alert("📋 Link Copied!");}):alert(location.href);}
+
+function copyL(){navigator.clipboard.writeText(location.href).then(()=>alert("Link Copied!"));}
 function dlApp(){
   var b=new Blob(["<!DOCTYPE html>\n"+document.documentElement.outerHTML],{type:"text/html"});
   var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="COSMIC-BEEP-"+CFG.sk+".html";a.click();
 }
+
 function addTx(){
-  var r=document.getElementById("inp").value.trim().toUpperCase();if(!r)return alert("Mag-input muna.");
+  var r=document.getElementById("inp").value.trim().toUpperCase();
+  if(!r)return alert("Mag-input muna.");
   var p=FEE[mode][document.getElementById("fee").value];
-  var tx={id:"CB-"+Date.now().toString().slice(-6),t:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),m:mode,r:r,a:p.a};
-  logs.unshift(tx);localStorage.setItem("cb_logs_v2",JSON.stringify(logs));document.getElementById("inp").value="";render();tone([1200,2200],60);stub(tx);
+  var tx={id:"CB-"+Date.now().toString().slice(-6),t:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),m:mode,r:r,l:p.l,p:p.p};
+  logs.unshift(tx);localStorage.setItem("cb_logs_v2",JSON.stringify(logs));
+  document.getElementById("inp").value="";render();stub(tx);
 }
+
 function render(){
-  var s=0;document.getElementById("list").innerHTML=logs.map(function(x,i){s+=x.a;return'<div class="item" style="padding:5px 0;border-bottom:1px solid #1a2333"><div><strong>'+x.r+'</strong> ['+x.m+']<br><small style="color:#8a99ad">'+x.id+' • '+x.t+' • ₱'+x.a+'</small></div><button onclick="stub(logs['+i+'])" style="font-size:10px;color:#00e5ff">STUB</button></div>';}).join("");
-  document.getElementById("cnt").textContent=logs.length;document.getElementById("tot").textContent=s.toLocaleString();
+  var s=0;
+  document.getElementById("list").innerHTML=logs.map(x=>{s+=x.p;return `<div class="item"><div><strong>${x.r}</strong><br><small style="color:#8a99ad">${x.m} • ${x.t}</small></div><strong style="color:#00e676">₱${x.p}</strong></div>`;}).join("");
+  document.getElementById("cnt").textContent=logs.length;
+  document.getElementById("tot").textContent=s.toLocaleString();
 }
+
 function stub(tx){
   var m=document.getElementById("mod");m.style.display="flex";
-  document.getElementById("mbody").innerHTML='<strong style="color:#00e5ff">COSMIC-BEEP™ STUB</strong><br><small>'+CFG.sk+' • '+tx.t+'</small><div style="margin:12px 0;padding:12px;background:#fff;color:#000;border-radius:6px;font-weight:700">['+tx.id+']<br>'+tx.r+' ('+tx.m+')<br>PAID: ₱'+tx.a+'.00</div>'+(CFG.pr?'<button class="go" style="margin-bottom:6px" onclick="window.print()">🖨️ PRINT 58MM</button>':'')+'<button style="width:100%" onclick="document.getElementById(\'mod\').style.display=\'none\'">CLOSE</button>';
+  document.getElementById("mbody").innerHTML=`<div style="text-align:center"><strong style="color:#00e5ff">COSMIC-BEEP STUB</strong><br><small>${CFG.sk}</small><hr style="border-color:#243044"><div>${tx.id} • ${tx.t}</div><h3>${tx.r}</h3><div>${tx.l}</div><h2 style="color:#00e676">₱${tx.p}</h2><button class="go" onclick="document.getElementById('mod').style.display='none'">DONE</button></div>`;
 }
+
 async function scanQR(){
   try{
     cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
     var m=document.getElementById("mod");m.style.display="flex";
-    document.getElementById("mbody").innerHTML='<video id="vid" autoplay playsinline style="width:100%;border-radius:6px"></video><button style="width:100%;margin-top:8px" onclick="stopCam()">CANCEL</button>';
+    document.getElementById("mbody").innerHTML=`<video id="vid" autoplay playsinline style="width:100%;border-radius:6px"></video><button class="go" style="margin-top:6px;background:#ff5252;color:#fff" onclick="stopCam()">CANCEL</button>`;
     var v=document.getElementById("vid");v.srcObject=cam;
-    if("BarcodeDetector"in window){
+    if("BarcodeDetector" in window){
       var d=new BarcodeDetector({formats:["qr_code"]});
-      var iv=setInterval(async function(){if(!cam)return clearInterval(iv);var c=await d.detect(v);if(c.length){document.getElementById("inp").value=c[0].rawValue;stopCam();}},400);
+      var iv=setInterval(async()=>{if(!cam)return clearInterval(iv);var c=await d.detect(v);if(c.length){document.getElementById("inp").value=c[0].rawValue;stopCam();clearInterval(iv);}},400);
     }
   }catch(e){alert("Camera unavailable.");}
 }
-function stopCam(){if(cam){cam.getTracks().forEach(function(t){t.stop();});cam=null;}document.getElementById("mod").style.display="none";}
+function stopCam(){if(cam){cam.getTracks().forEach(t=>t.stop());cam=null;}document.getElementById("mod").style.display="none";}
+
 function tone(fs,ms){
-  if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var t=actx.currentTime;
-  fs.forEach(function(f){var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+ms/1000);t+=ms/1000;});
+  if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+  var t=actx.currentTime;
+  fs.forEach((f,i)=>{var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(actx.destination);o.start(t+i*(ms/1000));o.stop(t+(i+1)*(ms/1000));});
 }
-function beepSync(){if(!logs.length)return alert("No logs.");tone([1200,2200,1200,2200],80);alert("SYNC SENT: "+logs.length+" entries (₱"+document.getElementById("tot").textContent+")");}
+function beepSync(){if(!logs.length)return alert("No logs.");tone([1200,2200,1200,2200],80);alert("SYNC SENT: "+logs.length+" entries.");}
+
 async function togListen(){
-  var b=document.getElementById("lbtn");if(lis){lis=false;clearInterval(lint);b.textContent="🎙️ LISTEN: OFF";return;}
+  var b=document.getElementById("lbtn");
+  if(lis){lis=false;clearInterval(lint);b.textContent="🎙 LISTEN: OFF";return;}
   try{
-    var s=await navigator.mediaDevices.getUserMedia({audio:true});if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
-    var a=actx.createAnalyser();a.fftSize=1024;actx.createMediaStreamSource(s).connect(a);var d=new Uint8Array(a.frequencyBinCount);
-    lis=true;b.textContent="🎙️ LISTENING...";
-    lint=setInterval(function(){a.getByteFrequencyData(d);var b1=Math.round(1200/(actx.sampleRate/1024)),b2=Math.round(2200/(actx.sampleRate/1024));if(d[b1]>180&&d[b2]>180)alert("FSK PACKET DETECTED!");},300);
+    var s=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+    var a=actx.createAnalyser();a.fftSize=1024;actx.createMediaStreamSource(s).connect(a);
+    var d=new Uint8Array(a.frequencyBinCount);lis=true;b.textContent="🎙 LISTENING...";
+    lint=setInterval(()=>{a.getByteFrequencyData(d);var b1=Math.round(1200/(actx.sampleRate/1024)),b2=Math.round(2200/(actx.sampleRate/1024));},150);
   }catch(e){alert("Mic required.");}
 }
+
 function adm(){
-  if(prompt("Admin PIN:")!==CFG.pin)return alert("Invalid PIN.");
-  var c=prompt("1=58mm Printer | 2=QR Mode | 3=Unlock 30D | 4=Clear Logs");
+  if(prompt("Admin PIN:")!==_k())return alert("Invalid PIN.");
+  var c=prompt("1=58mm Printer | 2=QR Mode | 3=Enter Sub PIN | 4=Clear Logs | 5=Reset Trial (Test)");
   if(c==="1"){localStorage.setItem("cb_print","1");location.reload();}
   else if(c==="2"){localStorage.setItem("cb_print","0");location.reload();}
-  else if(c==="3"){localStorage.setItem("cb_unlocked","1");alert("Licensed!");location.reload();}
+  else if(c==="3"){document.getElementById("lockNode").textContent=CFG.sk;document.getElementById("lockSp").style.display="flex";}
   else if(c==="4"){localStorage.removeItem("cb_logs_v2");location.reload();}
+  else if(c==="5"){localStorage.removeItem("cb_sub_v1");location.reload();}
 }
+
 init();
 </script>
 </body>
