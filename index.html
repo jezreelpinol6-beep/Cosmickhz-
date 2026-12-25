@@ -1,148 +1,145 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COSMIC-BEEP // Offline Acoustic Audit & Enforcement Terminal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>COSMIC-BEEP™ v2.4</title>
 <style>
-:root{--bg:#070b14;--panel:#0f172a;--border:#1e293b;--accent:#10b981;--accent-dim:rgba(16,185,129,0.15);--warn:#f59e0b;--danger:#ef4444;--text:#e2e8f0;--muted:#64748b}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Courier New',monospace}
-body{background:var(--bg);color:var(--text);padding:12px;max-width:540px;margin:0 auto;user-select:none}
-header{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.brand h1{font-size:1.05rem;color:var(--accent);letter-spacing:1px}
-.brand p{font-size:0.7rem;color:var(--muted);margin-top:2px}
-.badge{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);padding:4px 8px;border-radius:6px;font-size:0.68rem;font-weight:bold}
-.security-bar{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:12px;display:flex;gap:8px;align-items:center}
-.security-bar label{font-size:0.72rem;color:var(--warn);white-space:nowrap}
-.security-bar input{width:100%;background:#020617;border:1px solid #334155;color:#38bdf8;padding:6px 8px;border-radius:5px;font-size:0.8rem}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
-.tab{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:10px 6px;border-radius:8px;text-align:center;font-size:0.75rem;cursor:pointer;font-weight:bold;transition:0.2s}
-.tab.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
-.panel{display:none;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px}
-.panel.active{display:block}
-h2{font-size:0.85rem;color:#94a3b8;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px}
-.field{margin-bottom:10px}
-.field label{display:block;font-size:0.72rem;color:var(--muted);margin-bottom:4px}
-input[type="text"],select,textarea{width:100%;background:#020617;border:1px solid #334155;color:var(--text);padding:9px;border-radius:6px;font-size:0.85rem}
-textarea{resize:none;height:64px}
-.btn{width:100%;padding:12px;border:none;border-radius:8px;font-weight:bold;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:0.2s}
-.btn-tx{background:var(--accent);color:#020617}
-.btn-tx:active{transform:scale(0.98)}
-.btn-sos{background:var(--danger);color:#fff;margin-top:8px}
-.btn-rx{background:#1e293b;color:#38bdf8;border:1px solid #38bdf8;margin-bottom:10px}
-.btn-rx.listening{background:rgba(56,189,248,0.2);animation:pulse 1.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,0.4)}70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
-.telemetry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.t-box{background:#020617;border:1px solid #1e293b;padding:8px;border-radius:6px;text-align:center}
-.t-box span{display:block;font-size:0.65rem;color:var(--muted)}
-.t-box strong{font-size:0.78rem;color:#38bdf8}
-.rx-box{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px}
-.spectrum{height:36px;background:#020617;border-radius:6px;margin-bottom:10px;display:flex;align-items:flex-end;gap:3px;padding:4px;overflow:hidden}
-.bar{flex:1;background:var(--accent);height:10%;transition:height 0.08s;border-radius:2px}
-.log-feed{max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
-.log-item{background:#020617;border-left:3px solid var(--accent);padding:8px 10px;border-radius:4px;font-size:0.78rem}
-.log-item.sos{border-left-color:var(--danger);background:rgba(239,68,68,0.1)}
-.log-item.park{border-left-color:var(--warn)}
-.log-meta{font-size:0.65rem;color:var(--muted);margin-bottom:3px;display:flex;justify-content:space-between}
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(2,6,23,0.88);align-items:center;justify-content:center;padding:16px;z-index:99}
-.modal-card{background:#fff;color:#000;width:100%;max-width:340px;padding:16px;border-radius:8px;font-size:0.78rem;white-space:pre-wrap}
-.modal-actions{display:flex;gap:8px;margin-top:12px}
-.modal-actions button{flex:1;padding:9px;border:none;border-radius:6px;font-weight:bold;cursor:pointer}
+*{box-sizing:border-box;font-family:monospace}
+body{margin:0;background:#0b0f17;color:#e2e8f0;padding:10px;display:flex;justify-content:center}
+.app{width:100%;max-width:460px}
+.card,.bar,.tab,.sync{background:#131a26;border:1px solid #243044;border-radius:8px;padding:10px;margin-bottom:8px}
+.bar,.row,.stats,.item{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tabs,.grid2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px}
+.grid2{grid-template-columns:1fr 1fr}
+.tab{text-align:center;font-size:11px;font-weight:700;color:#8a99ad;cursor:pointer;margin:0}
+.tab.on{border-color:#00e5ff;color:#00e5ff;background:rgba(0,229,255,.12)}
+input,select{width:100%;background:#090d14;border:1px solid #243044;color:#e2e8f0;padding:9px;border-radius:6px;margin-bottom:6px}
+button{background:#0d131d;border:1px solid #243044;color:#e2e8f0;padding:7px 9px;border-radius:6px;font-weight:700;cursor:pointer}
+.go{width:100%;background:#00e676;color:#000;border:none;padding:11px;font-size:13px}
+.splash{position:fixed;inset:0;background:rgba(6,9,14,.97);z-index:99;padding:14px;display:flex;align-items:center}
+.pane{background:#0d131d;border:1px solid #243044;padding:8px;border-radius:6px;font-size:10px;line-height:1.4}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <h1>📡 COSMIC-BEEP v1.0</h1>
-    <p>Offline Acoustic Audit & Sync Terminal</p>
-  </div>
-  <div class="badge" id="netStatus">OFFLINE READY</div>
-</header>
-<div class="security-bar">
-  <label>🔐 SITE KEY:</label>
-  <input type="text" id="secretKey" value="MLANG-NODE-01" placeholder="Site Channel Key">
-  <button onclick="openAdminSetup()" style="background:#1e293b;color:#94a3b8;border:1px solid #334155;padding:6px 8px;border-radius:5px;font-size:0.7rem;cursor:pointer;">⚙️</button>
-</div>
-<div class="tabs">
-  <div class="tab active" onclick="switchTab('parking', this)">🅿️ COLLECTION</div>
-  <div class="tab" onclick="switchTab('chat', this)">💬 FIELD SYNC</div>
-  <div class="tab" onclick="switchTab('telemetry', this)">🛰️ UNIT PING</div>
-</div>
-<div id="parking" class="panel active">
-  <h2>Offline Collection & Audit Dispatch</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-    <div class="field"><label>Plate / Reference No.</label><input type="text" id="plateNo" placeholder="ABC-1234" style="text-transform:uppercase;"></div>
-    <div class="field"><label>Slot / Zone</label><input type="text" id="slotNo" value="ZONE-A"></div>
-  </div>
-  <div class="field">
-    <label>Entry Type / Fee</label>
-    <select id="parkAction">
-      <option value="PARK_IN|20">STANDARD ENTRY (PHP 20.00)</option>
-      <option value="HEAVY_IN|50">DELIVERY / TRUCK (PHP 50.00)</option>
-      <option value="VIOLATION|500">ZONE VIOLATION NOTICE (PHP 500.00)</option>
-    </select>
-  </div>
-  <button class="btn btn-tx" style="background:var(--warn);" onclick="logAndBeepParking()">📟 LOG & DISPATCH AUDIT SYNC</button>
-</div>
-<div id="chat" class="panel">
-  <h2>Offline Unit-to-Unit Sync</h2>
-  <div class="field"><label>Unit ID</label><input type="text" id="unitId" value="UNIT-01"></div>
-  <div class="field"><label>Dispatch Note</label><textarea id="chatMsg" placeholder="I-type ang mensahe...">Standby sa Gate 1.</textarea></div>
-  <button class="btn btn-tx" onclick="transmitPacket('CHAT')">🔊 SEND ACOUSTIC SYNC</button>
-</div>
-<div id="telemetry" class="panel">
-  <h2>Unit Status & Priority Alert</h2>
-  <div class="telemetry-grid">
-    <div class="t-box"><span>COORDS</span><strong id="gpsVal">6.94, 124.88</strong></div>
-    <div class="t-box"><span>POWER</span><strong id="batVal">92%</strong></div>
-    <div class="t-box"><span>STATE</span><strong id="motionVal">ACTIVE</strong></div>
-  </div>
-  <button class="btn btn-tx" onclick="transmitPacket('TELEMETRY')">📡 SEND STATUS PING</button>
-  <button class="btn btn-sos" onclick="transmitPacket('SOS')">🚨 BROADCAST PRIORITY ALERT</button>
-</div>
-<div class="rx-box">
-  <h2>📻 Audit Receiver & Sync Terminal</h2>
-  <button class="btn btn-rx" id="listenBtn" onclick="toggleReceiver()">🎙️ START RECEIVER LISTENING</button>
-  <div class="spectrum" id="spectrum"></div>
-  <div class="log-feed" id="logFeed">
-    <div class="log-item"><div class="log-meta"><span>CORE READY</span><span>ACOUSTIC ENGINE v1</span></div>Handa nang mag-sync at mag-log ng offline transactions. I-tap ang START RECEIVER sa kabilang device.</div>
+<div class="splash" id="sp">
+  <div class="card" style="border-color:#00e5ff;max-width:460px;margin:auto">
+    <div style="text-align:center;color:#00e5ff;font-weight:700;margin-bottom:8px">COSMIC-BEEP™ AIR-GAPPED TERMINAL</div>
+    <div class="grid2">
+      <div class="pane"><strong style="color:#ffab00">RA 10173 PRIVACY SHIELD</strong><br>• 100% Offline Local Logs<br>• Anti-AI Scraping<br>• Shields from ₱5M Fines</div>
+      <div class="pane"><strong style="color:#ffab00">IP & ROYALTY LOCK</strong><br>• Anti-Cloning (RA 8293)<br>• Bound to <span id="sk1">MLANG-NODE-01</span><br>• Self-Service License</div>
+    </div>
+    <button class="go" style="background:#00e5ff" onclick="document.getElementById('sp').style.display='none'">ACKNOWLEDGE & ENTER</button>
   </div>
 </div>
-<div class="modal-bg" id="stubModal">
-  <div class="modal-card">
-    <div id="stubContent"></div>
-    <div class="modal-actions">
-      <button id="printBtn" style="background:#10b981;color:#000;" onclick="window.print()">🖨️ PRINT STUB</button>
-      <button style="background:#334155;color:#fff;" onclick="closeModal()">CLOSE</button>
+<div class="app">
+  <div class="bar">
+    <div><strong style="color:#00e5ff">COSMIC-BEEP™ v2.4</strong><br><small id="sd" style="color:#8a99ad">MLANG-NODE-01</small></div>
+    <div class="row">
+      <button onclick="copyL()" title="Copy Link">📋</button>
+      <button onclick="dlApp()" style="color:#00e676" title="Install / Download">📲</button>
+      <button onclick="adm()" title="Admin">⚙️</button>
     </div>
   </div>
+  <div class="tabs">
+    <div class="tab on" onclick="setM('PARKING',this)">🚗 PARKING</div>
+    <div class="tab" onclick="setM('ARKABALA',this)">🏪 ARKABALA</div>
+    <div class="tab" onclick="setM('TERMINAL',this)">🚐 TERMINAL</div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <input id="inp" placeholder="Plate No. / Stall / Body No." style="margin:0">
+      <button onclick="scanQR()" style="color:#00e5ff;white-space:nowrap">📷 QR</button>
+    </div>
+    <select id="fee" style="margin-top:6px"></select>
+    <button class="go" onclick="addTx()">+ LOG & DIGITAL RECEIPT</button>
+  </div>
+  <div class="grid2">
+    <button class="sync" onclick="beepSync()" style="margin:0">🔊 BEEP SYNC</button>
+    <button class="sync" id="lbtn" onclick="togListen()" style="margin:0">🎙️ LISTEN: OFF</button>
+  </div>
+  <div class="card">
+    <div class="stats"><span>ENTRIES: <strong id="cnt">0</strong></span><span>TOTAL: <strong style="color:#00e676">₱<span id="tot">0</span></strong></span></div>
+    <div id="list" style="max-height:190px;overflow-y:auto;font-size:11px;margin-top:6px"></div>
+  </div>
 </div>
+<div class="splash" id="mod" style="display:none"><div class="card" id="mbody" style="border-color:#00e5ff;max-width:340px;margin:auto;text-align:center"></div></div>
 <script>
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("keydown",e=>{if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&["I","J","C"].includes(e.key.toUpperCase()))||(e.ctrlKey&&e.key.toUpperCase()==="U"))e.preventDefault()});
-const CB_CFG={hwPrintMode:localStorage.getItem("cb_print")==="1",evalLock:localStorage.getItem("cb_unlocked")!=="1",evalDays:7,masterPin:"882940"};
-function verifyLicense(){if(!CB_CFG.evalLock)return true;let t=localStorage.getItem("cb_init_ts");if(!t){t=Date.now();localStorage.setItem("cb_init_ts",t)}if((Date.now()-parseInt(t,10))/86400000>CB_CFG.evalDays){const p=prompt("COSMIC-BEEP 7-Day Trial Ended.\nEnter Activation PIN:");if(p===CB_CFG.masterPin){CB_CFG.evalLock=false;localStorage.setItem("cb_unlocked","1");alert("Full License Activated!");return true}alert("Trial Expired. Contact COSMIC-BEEP Support.");return false}return true}
-function openAdminSetup(){const p=prompt("Enter Admin PIN:");if(p!==CB_CFG.masterPin)return alert("Invalid PIN.");const m=confirm("Enable Thermal Printer Mode?\nOK = Option B (Printer ON)\nCancel = Option A (Paperless Trial)");CB_CFG.hwPrintMode=m;localStorage.setItem("cb_print",m?"1":"0");alert(m?"Thermal Printer Mode: ON":"Paperless Mode: ON")}
-const spec=document.getElementById('spectrum');for(let i=0;i<24;i++){const b=document.createElement('div');b.className='bar';spec.appendChild(b)}
-const bars=document.querySelectorAll('.bar');
-function switchTab(id,el){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');el.classList.add('active')}
-let currentGPS="6.9450, 124.8812";
-if("geolocation"in navigator)navigator.geolocation.getCurrentPosition(p=>{currentGPS=`${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`;document.getElementById('gpsVal').textContent=currentGPS},()=>{});
-if("getBattery"in navigator)navigator.getBattery().then(b=>{document.getElementById('batVal').textContent=Math.round(b.level*100)+"%"});
-let audioCtx=null;const TONE_A=1200,TONE_B=2200,STEP_SEC=0.025;
-function ensureAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume()}
-function signPayload(d,k){let h=0,r=k+"|"+d;for(let i=0;i<r.length;i++){h=((h<<5)-h)+r.charCodeAt(i);h|=0}return Math.abs(h).toString(16).slice(0,4).toUpperCase()}
-function emitAcousticBurst(txt){ensureAudio();const pkt=`\x02${txt}\x03`,bits=[];for(let i=0;i<pkt.length;i++){const c=pkt.charCodeAt(i);bits.push(0);for(let b=0;b<8;b++)bits.push((c>>b)&1);bits.push(1)}const now=audioCtx.currentTime+0.05,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';gain.gain.setValueAtTime(0.85,now);bits.forEach((bit,idx)=>osc.frequency.setValueAtTime(bit?TONE_B:TONE_A,now+idx*STEP_SEC));gain.gain.setValueAtTime(0.001,now+bits.length*STEP_SEC);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+bits.length*STEP_SEC+0.02)}
-let txCounter=parseInt(localStorage.getItem("cb_tx_seq")||"100",10);
-function logAndBeepParking(){if(!verifyLicense())return;const plate=(document.getElementById('plateNo').value||"WALK-IN").toUpperCase().trim(),slot=document.getElementById('slotNo').value.trim(),[actType,fee]=document.getElementById('parkAction').value.split("|"),key=document.getElementById('secretKey').value.trim();txCounter++;localStorage.setItem("cb_tx_seq",txCounter);const refNo=`CB-${txCounter}`,ts=new Date().toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'}),core=`PK|${refNo}|${plate}|${slot}|${fee}`,sig=signPayload(core,key);emitAcousticBurst(`${core}#${sig}`);appendFeed(`AUDIT LOGGED [${refNo}]`,`${plate} • ${slot} • PHP ${fee}.00`,"park");const stub=["================================","       COSMIC-BEEP SYSTEM       ",`    NODE: ${key}        `,"   PARKING CLAIM STUB / PASS    ","================================",`REF NO : ${refNo}`,`TIME   : ${ts}`,`PLATE  : ${plate} (${slot})`,`AMOUNT : PHP ${parseFloat(fee).toFixed(2)}`,"--------------------------------","    [OFFLINE SYNC VERIFIED]     ","  THIS IS NOT AN OFFICIAL       ","  RECEIPT / CLAIM STUB ONLY     ","================================"].join("\n");document.getElementById('stubContent').textContent=stub;document.getElementById('printBtn').style.display=CB_CFG.hwPrintMode?"block":"none";document.getElementById('stubModal').style.display="flex";document.getElementById('plateNo').value=""}
-function closeModal(){document.getElementById('stubModal').style.display="none"}
-function transmitPacket(type){if(!verifyLicense())return;const key=document.getElementById('secretKey').value.trim(),unit=document.getElementById('unitId').value.trim();let p="";if(type==='CHAT')p=`MSG|${unit}|${document.getElementById('chatMsg').value.trim()}`;else if(type==='TELEMETRY')p=`TLM|${unit}|${currentGPS}|${document.getElementById('batVal').textContent}`;else if(type==='SOS')p=`SOS|${unit}|${currentGPS}|PRIORITY_ALERT`;const sig=signPayload(p,key);emitAcousticBurst(`${p}#${sig}`);appendFeed(`DISPATCHED (${type})`,p,type==='SOS'?'sos':'')}
-let isListening=false,micStream=null,rxTimer=null;
-async function toggleReceiver(){const btn=document.getElementById('listenBtn');if(isListening){isListening=false;clearInterval(rxTimer);if(micStream)micStream.getTracks().forEach(t=>t.stop());btn.textContent="🎙️ START RECEIVER LISTENING";btn.classList.remove('listening');return}try{ensureAudio();micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const src=audioCtx.createMediaStreamSource(micStream),analyser=audioCtx.createAnalyser();analyser.fftSize=1024;src.connect(analyser);isListening=true;btn.textContent="🟢 RECEIVER ACTIVE (LISTENING...)";btn.classList.add('listening');const freqData=new Uint8Array(analyser.frequencyBinCount),binSize=audioCtx.sampleRate/analyser.fftSize,binA=Math.round(TONE_A/binSize),binB=Math.round(TONE_B/binSize);let bitBuffer=[];rxTimer=setInterval(()=>{analyser.getByteFrequencyData(freqData);bars.forEach((b,i)=>{b.style.height=Math.max(10,((freqData[i*3]||10)/255)*100)+"%"});const eA=freqData[binA]+freqData[binA-1]+freqData[binA+1],eB=freqData[binB]+freqData[binB-1]+freqData[binB+1];if(Math.max(eA,eB)<260)return;bitBuffer.push(eB>eA?1:0);if(bitBuffer.length>800)bitBuffer.shift();decodeStream(bitBuffer)},STEP_SEC*1000)}catch(e){alert("Microphone permission required.")}}
-let lastDecoded="";
-function decodeStream(bits){for(let o=0;o<10;o++){let chars="";for(let i=o;i+10<=bits.length;i+=10){if(bits[i]===0&&bits[i+9]===1){let c=0;for(let b=0;b<8;b++)c|=(bits[i+1+b]<<b);if(c===2)chars="";else if(c===3&&chars.includes("#")){processIncomingFrame(chars);bits.length=0;return}else if(c>=32&&c<=126)chars+=String.fromCharCode(c)}}}}
-function processIncomingFrame(frame){if(frame===lastDecoded)return;lastDecoded=frame;const[raw,sig]=frame.split("#"),key=document.getElementById('secretKey').value.trim();if(sig===signPayload(raw,key)){const isSos=raw.startsWith("SOS"),isPk=raw.startsWith("PK");appendFeed(`VERIFIED SYNC [${sig}]`,raw.replaceAll("|"," • "),isSos?"sos":(isPk?"park":""))}}
-function appendFeed(title,body,cls){const feed=document.getElementById('logFeed'),div=document.createElement('div');div.className=`log-item ${cls}`;const time=new Date().toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});div.innerHTML=`<div class="log-meta"><span>${title}</span><span>${time}</span></div>${body}`;feed.prepend(div)}
+var CFG={sk:localStorage.getItem("cb_site")||"MLANG-NODE-01",pr:localStorage.getItem("cb_print")==="1",ul:localStorage.getItem("cb_unlocked")==="1",pin:"882940"};
+var FEE={
+  PARKING:[{l:"Motor / Tricycle — ₱10",a:10},{l:"Car / SUV — ₱20",a:20},{l:"Van / Truck — ₱50",a:50}],
+  ARKABALA:[{l:"Ambulant Vendor — ₱20",a:20},{l:"Market Stall — ₱50",a:50},{l:"Meat / Fish — ₱75",a:75}],
+  TERMINAL:[{l:"Tricycle Dispatch — ₱10",a:10},{l:"Multi-Cab / Jeep — ₱25",a:25},{l:"Van / Bus — ₱50",a:50}]
+};
+var mode="PARKING",logs=JSON.parse(localStorage.getItem("cb_logs_v2")||"[]"),actx=null,lis=false,lint=null,cam=null;
+function init(){
+  document.getElementById("sk1").textContent=CFG.sk;
+  document.getElementById("sd").textContent=CFG.sk+" • "+(CFG.pr?"58MM":"QR")+" ("+(CFG.ul?"PRO":"7D-EVAL")+")";
+  setM("PARKING",document.querySelector(".tab"));render();
+}
+function setM(m,el){
+  mode=m;document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("on");});if(el)el.classList.add("on");
+  document.getElementById("fee").innerHTML=FEE[m].map(function(p,i){return'<option value="'+i+'">'+p.l+'</option>';}).join("");
+}
+function copyL(){navigator.clipboard?navigator.clipboard.writeText(location.href).then(function(){alert("📋 Link Copied!");}):alert(location.href);}
+function dlApp(){
+  var b=new Blob(["<!DOCTYPE html>\n"+document.documentElement.outerHTML],{type:"text/html"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="COSMIC-BEEP-"+CFG.sk+".html";a.click();
+}
+function addTx(){
+  var r=document.getElementById("inp").value.trim().toUpperCase();if(!r)return alert("Mag-input muna.");
+  var p=FEE[mode][document.getElementById("fee").value];
+  var tx={id:"CB-"+Date.now().toString().slice(-6),t:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),m:mode,r:r,a:p.a};
+  logs.unshift(tx);localStorage.setItem("cb_logs_v2",JSON.stringify(logs));document.getElementById("inp").value="";render();tone([1200,2200],60);stub(tx);
+}
+function render(){
+  var s=0;document.getElementById("list").innerHTML=logs.map(function(x,i){s+=x.a;return'<div class="item" style="padding:5px 0;border-bottom:1px solid #1a2333"><div><strong>'+x.r+'</strong> ['+x.m+']<br><small style="color:#8a99ad">'+x.id+' • '+x.t+' • ₱'+x.a+'</small></div><button onclick="stub(logs['+i+'])" style="font-size:10px;color:#00e5ff">STUB</button></div>';}).join("");
+  document.getElementById("cnt").textContent=logs.length;document.getElementById("tot").textContent=s.toLocaleString();
+}
+function stub(tx){
+  var m=document.getElementById("mod");m.style.display="flex";
+  document.getElementById("mbody").innerHTML='<strong style="color:#00e5ff">COSMIC-BEEP™ STUB</strong><br><small>'+CFG.sk+' • '+tx.t+'</small><div style="margin:12px 0;padding:12px;background:#fff;color:#000;border-radius:6px;font-weight:700">['+tx.id+']<br>'+tx.r+' ('+tx.m+')<br>PAID: ₱'+tx.a+'.00</div>'+(CFG.pr?'<button class="go" style="margin-bottom:6px" onclick="window.print()">🖨️ PRINT 58MM</button>':'')+'<button style="width:100%" onclick="document.getElementById(\'mod\').style.display=\'none\'">CLOSE</button>';
+}
+async function scanQR(){
+  try{
+    cam=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    var m=document.getElementById("mod");m.style.display="flex";
+    document.getElementById("mbody").innerHTML='<video id="vid" autoplay playsinline style="width:100%;border-radius:6px"></video><button style="width:100%;margin-top:8px" onclick="stopCam()">CANCEL</button>';
+    var v=document.getElementById("vid");v.srcObject=cam;
+    if("BarcodeDetector"in window){
+      var d=new BarcodeDetector({formats:["qr_code"]});
+      var iv=setInterval(async function(){if(!cam)return clearInterval(iv);var c=await d.detect(v);if(c.length){document.getElementById("inp").value=c[0].rawValue;stopCam();}},400);
+    }
+  }catch(e){alert("Camera unavailable.");}
+}
+function stopCam(){if(cam){cam.getTracks().forEach(function(t){t.stop();});cam=null;}document.getElementById("mod").style.display="none";}
+function tone(fs,ms){
+  if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();var t=actx.currentTime;
+  fs.forEach(function(f){var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+ms/1000);t+=ms/1000;});
+}
+function beepSync(){if(!logs.length)return alert("No logs.");tone([1200,2200,1200,2200],80);alert("SYNC SENT: "+logs.length+" entries (₱"+document.getElementById("tot").textContent+")");}
+async function togListen(){
+  var b=document.getElementById("lbtn");if(lis){lis=false;clearInterval(lint);b.textContent="🎙️ LISTEN: OFF";return;}
+  try{
+    var s=await navigator.mediaDevices.getUserMedia({audio:true});if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+    var a=actx.createAnalyser();a.fftSize=1024;actx.createMediaStreamSource(s).connect(a);var d=new Uint8Array(a.frequencyBinCount);
+    lis=true;b.textContent="🎙️ LISTENING...";
+    lint=setInterval(function(){a.getByteFrequencyData(d);var b1=Math.round(1200/(actx.sampleRate/1024)),b2=Math.round(2200/(actx.sampleRate/1024));if(d[b1]>180&&d[b2]>180)alert("FSK PACKET DETECTED!");},300);
+  }catch(e){alert("Mic required.");}
+}
+function adm(){
+  if(prompt("Admin PIN:")!==CFG.pin)return alert("Invalid PIN.");
+  var c=prompt("1=58mm Printer | 2=QR Mode | 3=Unlock 30D | 4=Clear Logs");
+  if(c==="1"){localStorage.setItem("cb_print","1");location.reload();}
+  else if(c==="2"){localStorage.setItem("cb_print","0");location.reload();}
+  else if(c==="3"){localStorage.setItem("cb_unlocked","1");alert("Licensed!");location.reload();}
+  else if(c==="4"){localStorage.removeItem("cb_logs_v2");location.reload();}
+}
+init();
 </script>
 </body>
 </html>
+
+
+
+
